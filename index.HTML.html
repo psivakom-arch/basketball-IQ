@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COURT IQ — Basketball Training</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--or:#FF5A1F;--og:#FF5A1F22;--cr:#F5F0E8;--dk:#0D0D0D;--d2:#141414;--d3:#1C1C1C;--gy:#777;--gn:#22c55e;--bl:#3b82f6;--pu:#8b5cf6;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--dk);color:var(--cr);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle at 15% 15%,#FF5A1F07,transparent 50%),radial-gradient(circle at 85% 85%,#FF5A1F04,transparent 50%);pointer-events:none;z-index:0;}
+.cbg{position:fixed;inset:0;opacity:.02;pointer-events:none;z-index:0;background-image:linear-gradient(90deg,#fff 1px,transparent 1px),linear-gradient(#fff 1px,transparent 1px);background-size:55px 55px;}
+nav{position:sticky;top:0;z-index:100;background:rgba(13,13,13,.96);backdrop-filter:blur(20px);border-bottom:1px solid #191919;padding:0 20px;display:flex;align-items:center;justify-content:space-between;height:54px;}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:3px;}.logo span{color:var(--or);}
+.nbadge{font-family:'Space Mono',monospace;font-size:10px;color:var(--or);background:var(--og);border:1px solid #FF5A1F55;padding:3px 9px;border-radius:3px;}
+.pnav{display:flex;background:#0c0c0c;border-bottom:1px solid #191919;padding:0 16px;position:sticky;top:54px;z-index:99;overflow-x:auto;scrollbar-width:none;}
+.pnav::-webkit-scrollbar{display:none;}
+.ptab{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.5px;padding:12px 13px;color:#444;cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;background:none;border-top:none;border-left:none;border-right:none;white-space:nowrap;text-transform:uppercase;}
+.ptab:hover{color:#777;}.ptab.active{color:var(--or);border-bottom-color:var(--or);}
+.pg{display:none;}.pg.active{display:block;}
+.wrap{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:24px 16px 80px;}
+.hero{margin-bottom:32px;animation:fu .5s ease both;}
+.hlbl{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:3px;color:var(--or);text-transform:uppercase;margin-bottom:10px;}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(44px,9vw,84px);line-height:.88;letter-spacing:2px;margin-bottom:12px;}
+.hi{color:var(--or);}.hsub{font-size:13px;color:var(--gy);max-width:460px;line-height:1.6;}
+.fcard{background:var(--d2);border:1px solid #222;border-left:4px solid var(--or);border-radius:12px;padding:22px;margin-bottom:24px;position:relative;overflow:hidden;animation:fu .5s .1s ease both;}
+.fcard::after{content:'';position:absolute;top:-30px;right:-30px;width:130px;height:130px;background:var(--og);border-radius:50%;pointer-events:none;}
+.fhdr{display:flex;align-items:center;gap:11px;margin-bottom:14px;}
+.ficon{width:36px;height:36px;background:var(--or);border-radius:7px;display:grid;place-items:center;font-size:17px;flex-shrink:0;}
+.fhdr-t h2{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--or);text-transform:uppercase;margin-bottom:3px;}
+.fhdr-t h3{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:1px;}
+.fdesc{font-size:13px;color:#999;line-height:1.65;margin-bottom:16px;}
+.fstats{display:flex;gap:20px;flex-wrap:wrap;}
+.sv{font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--or);line-height:1;}
+.sl{font-size:10px;color:var(--gy);text-transform:uppercase;letter-spacing:1px;font-family:'Space Mono',monospace;}
+.tabs{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap;}
+.tab{font-family:'Space Mono',monospace;font-size:11px;padding:7px 13px;border-radius:5px;border:1px solid #242424;background:transparent;color:var(--gy);cursor:pointer;transition:all .2s;letter-spacing:.5px;}
+.tab:hover{border-color:var(--or);color:var(--cr);}.tab.active{background:var(--or);border-color:var(--or);color:#fff;}
+.slbl2{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:3px;color:var(--gy);text-transform:uppercase;margin-bottom:14px;}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:13px;}
+.dcard{background:var(--d2);border:1px solid #1e1e1e;border-radius:11px;padding:18px;cursor:pointer;transition:all .22s;position:relative;overflow:hidden;}
+.dcard:hover{border-color:var(--or);transform:translateY(-2px);box-shadow:0 8px 28px rgba(255,90,31,.13);}
+.dcard.done{border-color:#1e4d1e;background:#0c160c;}
+.dcard.done::after{content:'\2713';position:absolute;top:14px;right:14px;width:22px;height:22px;background:#1e8a1e;border-radius:50%;font-size:11px;color:#fff;display:grid;place-items:center;}
+.dbadge{display:inline-flex;align-items:center;gap:5px;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.5px;padding:3px 7px;border-radius:4px;margin-bottom:10px;text-transform:uppercase;}
+.db-b{background:#1a3a1a;color:#5FBF5F;}.db-i{background:#3a2a0d;color:#FFAA33;}.db-a{background:#3a0d0d;color:#FF5A5A;}
+.dname{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:1px;margin-bottom:7px;}
+.ddesc{font-size:12px;color:#777;line-height:1.55;margin-bottom:13px;}
+.dmeta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+.dmi{font-size:10px;color:#555;font-family:'Space Mono',monospace;}
+.dmi.avg{color:#FF5A1F88;}
+.prog-sec{margin-bottom:28px;}
+.prog-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.prog-lbl,.prog-ct{font-family:'Space Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:2px;}
+.prog-lbl{color:var(--gy);}.prog-ct{color:var(--or);}
+.prog-bg{background:#181818;border-radius:99px;height:5px;overflow:hidden;}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--or),#FF8A4F);border-radius:99px;transition:width .5s ease;}
+.streak-row{display:flex;gap:6px;margin-bottom:28px;}
+.sd{flex:1;background:var(--d2);border:1px solid #1e1e1e;border-radius:7px;padding:9px 3px;text-align:center;}
+.sd.ok{background:#162210;border-color:#2d5018;}.sd.now{border-color:var(--or);}
+.sdl{font-family:'Space Mono',monospace;font-size:9px;color:#444;margin-bottom:5px;display:block;}
+.sdd{width:7px;height:7px;border-radius:50%;background:#252525;margin:0 auto;}
+.sd.ok .sdd{background:#4ade80;}.sd.now .sdd{background:var(--or);}
+.ph{margin-bottom:28px;}
+.ph h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,7vw,72px);line-height:.9;letter-spacing:2px;margin-bottom:10px;}
+.ph p{font-size:13px;color:var(--gy);line-height:1.6;max-width:500px;}
+.srch{width:100%;background:var(--d2);border:1px solid #222;border-radius:8px;padding:11px 14px;color:var(--cr);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;transition:border-color .2s;margin-bottom:18px;}
+.srch:focus{border-color:var(--or);}.srch::placeholder{color:#333;}
+.msec{margin-bottom:32px;}
+.mstitle{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:1px;margin-bottom:3px;display:flex;align-items:center;gap:8px;}
+.mscnt{font-family:'Space Mono',monospace;font-size:11px;color:#383838;}
+.msdiv{height:1px;background:#1a1a1a;margin-bottom:13px;}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;}
+.mcard{background:var(--d2);border:1px solid #1a1a1a;border-radius:9px;padding:15px;cursor:pointer;transition:all .2s;}
+.mcard:hover{border-color:var(--or);transform:translateY(-1px);box-shadow:0 5px 20px rgba(255,90,31,.11);}
+.mname{font-size:14px;font-weight:600;margin-bottom:5px;}
+.mdesc{font-size:11px;color:#555;line-height:1.5;margin-bottom:10px;}
+.mtags{display:flex;gap:4px;flex-wrap:wrap;}
+.mtag{font-family:'Space Mono',monospace;font-size:9px;padding:2px 6px;border-radius:3px;border:1px solid #222;color:#444;background:#111;}
+.t-tr{color:#8b5cf6;border-color:#3d2a6a;background:#130e1e;}.t-bh{color:#3b82f6;border-color:#1a3a6a;background:#0a1020;}.t-fi{color:#10b981;border-color:#0a4a30;background:#071810;}.t-po{color:#F59E0B;border-color:#5a3a0a;background:#180f04;}.t-co{color:var(--or);border-color:#5a2a0a;background:#180905;}.t-pl{color:#ec4899;border-color:#6a1a3a;background:#1e0a12;}.t-bl{color:#3b82f6;border-color:#1a3a6a;background:#0a1020;}
+.cchain{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-bottom:9px;}
+.cpart{font-family:'Space Mono',monospace;font-size:9px;color:var(--cr);background:#151515;padding:3px 6px;border-radius:3px;border:1px solid #222;}
+.carr{color:var(--or);font-size:12px;}
+.empty{text-align:center;padding:48px 20px;color:#333;}
+.empty p{font-family:'Space Mono',monospace;font-size:12px;}
+.pos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-bottom:24px;}
+.pcard{background:var(--d2);border:1px solid #1e1e1e;border-radius:10px;padding:16px;text-align:center;cursor:pointer;transition:all .2s;}
+.pcard:hover{border-color:var(--or);transform:translateY(-2px);}
+.pcard.active{border-color:var(--or);background:#1a0e08;}
+.picon{font-size:26px;margin-bottom:5px;}
+.pname{font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:1px;}
+.prole{font-size:9px;color:#555;font-family:'Space Mono',monospace;margin-top:2px;}
+.pos-info{background:var(--d2);border:1px solid #222;border-left:3px solid var(--or);border-radius:10px;padding:20px;margin-bottom:22px;}
+.pos-info h3{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:1px;margin-bottom:6px;}
+.pos-info p{font-size:12px;color:#888;line-height:1.6;}
+.tech-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:12px;}
+.tcard{background:var(--d2);border:1px solid #1a1a1a;border-radius:10px;padding:17px;cursor:pointer;transition:all .2s;}
+.tcard:hover{border-color:var(--or);transform:translateY(-1px);box-shadow:0 5px 20px rgba(255,90,31,.1);}
+.tcat{font-family:'Space Mono',monospace;font-size:9px;color:var(--or);letter-spacing:2px;text-transform:uppercase;margin-bottom:5px;}
+.tname{font-family:'Bebas Neue',sans-serif;font-size:19px;letter-spacing:1px;margin-bottom:4px;}
+.tdesc{font-size:11px;color:#555;line-height:1.5;}
+.week-badge{display:inline-block;font-family:'Space Mono',monospace;font-size:10px;color:#3b82f6;background:#0a1525;border:1px solid #1a3a5a;padding:3px 8px;border-radius:3px;margin-bottom:18px;}
+.pub-box{background:#0d1520;border:1px solid #1a3a5a;border-radius:10px;padding:20px;margin-bottom:24px;}
+.pub-box h3{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:1px;color:#3b82f6;margin-bottom:8px;}
+.pub-box p{font-size:12px;color:#557;line-height:1.7;margin-bottom:10px;}
+.pub-step{display:flex;gap:10px;margin-bottom:6px;align-items:flex-start;}
+.ps-n{font-family:'Bebas Neue',sans-serif;font-size:17px;color:#3b82f6;min-width:18px;}
+.ps-t{font-size:12px;color:#668;line-height:1.6;padding-top:1px;}
+.ps-t code{background:#1a2a3a;padding:1px 5px;border-radius:3px;color:#7ab8e8;font-family:'Space Mono',monospace;font-size:10px;}
+.modal-ov{position:fixed;inset:0;background:rgba(0,0,0,.9);backdrop-filter:blur(8px);z-index:200;display:none;align-items:center;justify-content:center;padding:14px;}
+.modal-ov.open{display:flex;}
+.modal{background:var(--d2);border:1px solid #242424;border-radius:14px;max-width:530px;width:100%;max-height:90vh;overflow-y:auto;animation:si .18s ease;}
+.mhdr{padding:20px 20px 0;display:flex;justify-content:space-between;align-items:flex-start;}
+.mclose{background:#222;border:none;color:#fff;width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:16px;display:grid;place-items:center;flex-shrink:0;transition:background .2s;}
+.mclose:hover{background:var(--or);}
+.mbody{padding:16px 20px 20px;}
+.mcat{font-family:'Space Mono',monospace;font-size:10px;color:var(--or);letter-spacing:2px;text-transform:uppercase;margin-bottom:3px;}
+.mtitle{font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:1px;margin-bottom:3px;}
+.mdesc2{font-size:13px;color:#999;line-height:1.65;margin-bottom:14px;}
+.yt-btn{display:flex;align-items:center;gap:8px;background:#180808;border:1px solid #4a0808;border-radius:7px;padding:10px 14px;margin-bottom:14px;text-decoration:none;cursor:pointer;transition:all .2s;width:100%;}
+.yt-btn:hover{background:#220c0c;border-color:#882222;}
+.yt-icon{width:26px;height:26px;background:#ff0000;border-radius:4px;display:grid;place-items:center;font-size:12px;flex-shrink:0;}
+.yt-text{text-align:left;}.yt-text strong{color:var(--cr);font-size:13px;display:block;}
+.yt-text span{font-size:11px;color:#666;}
+.diagram{background:#0e0e0e;border:1px solid #1a1a1a;border-radius:8px;padding:14px;margin-bottom:14px;}
+.diagram svg{width:100%;display:block;}
+.stlbl{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--gy);text-transform:uppercase;margin-bottom:10px;}
+.steps{display:flex;flex-direction:column;gap:8px;margin-bottom:18px;}
+.step{display:flex;gap:11px;align-items:flex-start;}
+.snum{font-family:'Bebas Neue',sans-serif;font-size:17px;color:var(--or);line-height:1;min-width:20px;}
+.stxt{font-size:12px;color:#bbb;line-height:1.6;padding-top:1px;}
+.mcta{display:flex;gap:8px;}
+.btn1{flex:1;background:var(--or);color:#fff;border:none;padding:12px;border-radius:7px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.5px;cursor:pointer;transition:all .2s;text-transform:uppercase;}
+.btn1:hover{background:#d94d15;}.btn2{background:#1e1e1e;color:#888;border:none;padding:12px 16px;border-radius:7px;font-family:'Space Mono',monospace;font-size:11px;cursor:pointer;transition:all .2s;}
+.btn2:hover{background:#2a2a2a;color:var(--cr);}
+/* TIMER */
+.timer-wrap{text-align:center;padding:6px 0 14px;}
+.timer-big{font-family:'Bebas Neue',sans-serif;font-size:68px;color:var(--or);line-height:1;letter-spacing:2px;}
+.timer-avg-txt{font-family:'Space Mono',monospace;font-size:10px;color:#444;margin-top:3px;}
+.timer-btns{display:flex;gap:7px;justify-content:center;margin-top:12px;flex-wrap:wrap;}
+.tbtn{font-family:'Space Mono',monospace;font-size:10px;padding:9px 18px;border-radius:6px;border:none;cursor:pointer;transition:all .2s;text-transform:uppercase;letter-spacing:.5px;}
+.tbtn-go{background:var(--or);color:#fff;}.tbtn-go:hover{background:#d94d15;}
+.tbtn-done{background:#165a16;color:#fff;}.tbtn-done:hover{background:#0e420e;}
+.tbtn-rst{background:#1e1e1e;color:#888;}.tbtn-rst:hover{background:#2a2a2a;color:var(--cr);}
+/* COMPETITION */
+.comp-banner{background:linear-gradient(135deg,#1a0805,#0d0d0d);border:1px solid #2a1a0a;border-radius:12px;padding:18px 20px;margin-bottom:18px;}
+.comp-banner h3{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:1px;color:var(--or);margin-bottom:4px;}
+.comp-banner p{font-size:12px;color:#666;}
+.comp-players{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
+.cp{background:#111;border:2px solid #222;border-radius:9px;padding:13px;text-align:center;transition:border-color .3s;}
+.cp.cur{border-color:var(--or);background:#150a04;}
+.cp.win{border-color:var(--gn);background:#0a180a;}
+.cpname{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:1px;margin-bottom:3px;}
+.cptime{font-family:'Space Mono',monospace;font-size:20px;color:var(--or);}
+.cptime.set{color:var(--gn);}
+.cpbest{font-size:9px;color:#383838;font-family:'Space Mono',monospace;margin-top:2px;}
+.comp-info{font-family:'Space Mono',monospace;font-size:10px;color:#555;text-align:center;padding:6px 0;}
+.comp-modal-chain{margin-bottom:14px;}
+@keyframes fu{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes si{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+::-webkit-scrollbar{width:3px;}::-webkit-scrollbar-track{background:var(--dk);}::-webkit-scrollbar-thumb{background:#282828;border-radius:3px;}
+@media(max-width:580px){.dgrid,.mgrid,.tech-grid{grid-template-columns:1fr}.pos-grid{grid-template-columns:repeat(3,1fr)}.comp-players{grid-template-columns:1fr}.timer-big{font-size:52px}}
+</style>
+</head>
+<body>
+<div class="cbg"></div>
+<nav>
+  <div class="logo">COURT<span>IQ</span></div>
+  <div class="nbadge" id="nbadge">LOADING...</div>
+</nav>
+<div class="pnav">
+  <button class="ptab active" onclick="switchPage('training',this)">🏀 Training</button>
+  <button class="ptab" onclick="switchPage('moves',this)">⚡ Moves</button>
+  <button class="ptab" onclick="switchPage('combos',this)">🔥 Combos</button>
+  <button class="ptab" onclick="switchPage('positions',this)">📍 Positions</button>
+  <button class="ptab" onclick="switchPage('tech',this)">🧠 Techniques</button>
+  <button class="ptab" onclick="switchPage('publish',this)">🌐 Share</button>
+</div>
+
+<!-- TRAINING -->
+<div class="pg active" id="pg-training">
+<div class="wrap">
+  <div class="hero">
+    <div class="hlbl">// Daily Training — Auto-refreshes weekly</div>
+    <h1>TODAY'S<br><span class="hi">FOCUS</span></h1>
+    <p class="hsub">Your personalized daily drill plan. Drills rotate each week automatically. Complete each drill and track your time.</p>
+  </div>
+  <div class="streak-row" id="streakRow"></div>
+  <div class="fcard" id="focusCard"></div>
+  <div class="prog-sec">
+    <div class="prog-hdr"><span class="prog-lbl">Today's Progress</span><span class="prog-ct" id="progCt">0/0</span></div>
+    <div class="prog-bg"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div class="slbl2">// Drills — rotating week {weekNum}</div>
+  <div class="dgrid" id="drillsGrid"></div>
+</div>
+</div>
+
+<!-- MOVES -->
+<div class="pg" id="pg-moves">
+<div class="wrap">
+  <div class="ph">
+    <div class="hlbl">// Moves Library</div>
+    <h2>ALL THE<br><span class="hi">MOVES</span></h2>
+    <p>Triple threat, dribble moves, finishes, post moves, and signature player moves. Tap any move to see how to execute it with a diagram and YouTube link.</p>
+  </div>
+  <input class="srch" id="movesSearch" placeholder="Search moves..." oninput="renderMovesPage()">
+  <div class="tabs" id="movesFilterTabs"></div>
+  <div id="movesContent"></div>
+</div>
+</div>
+
+<!-- COMBOS -->
+<div class="pg" id="pg-combos">
+<div class="wrap">
+  <div class="ph">
+    <div class="hlbl">// Combo Moves</div>
+    <h2>DEADLY<br><span class="hi">COMBOS</span></h2>
+    <p>Chain moves together to break any defender. These combinations separate good players from elite ones.</p>
+  </div>
+  <input class="srch" id="combosSearch" placeholder="Search combos..." oninput="renderCombosPage()">
+  <div id="combosContent"></div>
+</div>
+</div>
+
+<!-- POSITIONS -->
+<div class="pg" id="pg-positions">
+<div class="wrap">
+  <div class="ph">
+    <div class="hlbl">// Position Training</div>
+    <h2>YOUR<br><span class="hi">POSITION</span></h2>
+    <p>6+ drills tailored to each position. Train the skills that matter most for your role on the court.</p>
+  </div>
+  <div class="pos-grid" id="posCards"></div>
+  <div class="pos-info" id="posInfo"></div>
+  <div class="slbl2">// Position Drills</div>
+  <div class="dgrid" id="posDrills"></div>
+</div>
+</div>
+
+<!-- TECHNIQUES -->
+<div class="pg" id="pg-tech">
+<div class="wrap">
+  <div class="ph">
+    <div class="hlbl">// Basketball Techniques</div>
+    <h2>MASTER THE<br><span class="hi">GAME</span></h2>
+    <p>Screens, pick and roll, cutting, fast break, zone offense. The IQ plays that turn good players into smart players.</p>
+  </div>
+  <div class="tabs" id="techFilter"></div>
+  <div id="techContent"></div>
+</div>
+</div>
+
+<!-- PUBLISH -->
+<div class="pg" id="pg-publish">
+<div class="wrap">
+  <div class="ph">
+    <div class="hlbl">// Share Court IQ</div>
+    <h2>SHARE WITH<br><span class="hi">THE TEAM</span></h2>
+    <p>Publish this site so your teammates can access it from any phone with a shareable link. Free in under 5 minutes.</p>
+  </div>
+  <div id="publishContent"></div>
+</div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-ov" id="modal-ov" onclick="closeModal(event)">
+  <div class="modal">
+    <div class="mhdr">
+      <div><div class="mcat" id="mcat"></div><div class="mtitle" id="mtitle"></div></div>
+      <button class="mclose" onclick="closeModalDirect()">×</button>
+    </div>
+    <div class="mbody">
+      <div id="mchain"></div>
+      <p class="mdesc2" id="mdesc2"></p>
+      <button class="yt-btn" id="myt" style="display:none">
+        <div class="yt-icon">▶</div>
+        <div class="yt-text"><strong></strong><span></span></div>
+      </button>
+      <div class="diagram" id="mdiagram"></div>
+      <div class="stlbl">// How To Execute</div>
+      <div class="steps" id="msteps"></div>
+      <div id="mtimerWrap" style="display:none"></div>
+      <div class="mcta">
+        <button class="btn1" id="mcta" onclick="handleCta()">MARK DONE</button>
+        <button class="btn2" onclick="closeModalDirect()">CLOSE</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+
+const FOCUSES=[{"icon":"\ud83c\udfc0","name":"Dribble Domination","desc":"Today is all about tightening your handle. Defenders attack weak dribbles \u2014 a tight handle means more space, more time, more decisions.","sets":3,"reps":"90 SEC","cat":"BALL HANDLING"},{"icon":"\ud83c\udfaf","name":"Shot Mechanics","desc":"Shooting is 80% muscle memory. Today we rebuild your release, footwork, and follow-through. One rep at a time.","sets":4,"reps":"25 SHOTS","cat":"SHOOTING"},{"icon":"\ud83c\udfc3","name":"Footwork & Pivots","desc":"Great footwork separates average players from elite ones. Focus on pivots, jab steps, and finishing footwork.","sets":3,"reps":"12 REPS","cat":"FOOTWORK"},{"icon":"\ud83d\udcaa","name":"Layup Packages","desc":"Can you finish through contact? Today we train multiple layup packages so you never get blocked again.","sets":4,"reps":"10 REPS","cat":"FINISHING"},{"icon":"\ud83d\udc41\ufe0f","name":"Court Vision","desc":"See the game before it happens. Read the defense, time your passes, and make the right play under pressure.","sets":3,"reps":"60 REPS","cat":"COURT VISION"},{"icon":"\ud83d\udee1\ufe0f","name":"Defensive Stance","desc":"Defense wins championships. Drill proper stance, lateral movement, and positioning to lock up any offensive player.","sets":4,"reps":"2 MIN","cat":"DEFENSE"},{"icon":"\ud83d\udd25","name":"Game Conditioning","desc":"Skill means nothing if you gas out in the 4th quarter. Pure conditioning \u2014 sprint work and basketball-specific movement.","sets":5,"reps":"30 SEC","cat":"CONDITIONING"}];
+const DRILLS={"BALL HANDLING":[{"name":"Two Ball Dribble","diff":"intermediate","time":"3 min","avg":180,"desc":"Dribble two basketballs simultaneously. Builds independent hand coordination.","steps":["Stand shoulder-width apart with a ball in each hand","Dribble both balls at waist height simultaneously","After 30 sec, switch to alternating \u2014 one up as one goes down","Add a crossover with one ball while stationary dribbling the other","Walk forward maintaining both dribbles"]},{"name":"Spider Dribble","diff":"advanced","time":"2 min","avg":120,"desc":"Stationary drill forcing every finger to work independently.","steps":["Get in athletic stance, ball on the floor between your legs","Tap ball front-right, front-left without picking it up","Then tap back-right, back-left \u2014 that is one rep","Go as fast as possible while maintaining control","Progress to full dribbles instead of taps"]},{"name":"Cone Weave","diff":"beginner","time":"5 min","avg":300,"desc":"Weave through 5 cones using crossovers. Builds change-of-direction speed.","steps":["Set 5 cones 3 feet apart in a straight line","Start with dominant hand, crossover between each cone","Return using your weak hand only","Third pass: between the legs at each cone","Final pass: behind the back \u2014 go slow, be clean"]},{"name":"Chair Hesitation","diff":"intermediate","time":"4 min","avg":240,"desc":"Use a chair as a defender. Attack, hesitate, then explode past.","steps":["Place a chair at the 3-point line as a defender","Dribble toward the chair at 75% speed","When 2 feet away, stutter-step and pause","Read which side is open and attack with a hard crossover","Finish at the rim with your predetermined move"]}],"SHOOTING":[{"name":"Mikan Drill","diff":"beginner","time":"4 min","avg":240,"desc":"Alternating layups from each side without letting the ball touch the floor.","steps":["Stand under the basket on the right block","Use your right hand to lay the ball off the backboard","Without catching, redirect to the left side","Lay it up with your left hand off the backboard","Go continuously \u2014 aim for 25 in a row"]},{"name":"Form Shooting","diff":"beginner","time":"5 min","avg":300,"desc":"One hand, close range. Fix your mechanics before adding distance.","steps":["Stand 3 feet from the basket, one hand behind your back","Hold the ball on your shooting hand only \u2014 no guide hand","Focus on your wrist snap and follow-through","Hold follow-through until ball goes through the net","Step back one foot every 5 makes until you reach 10 feet"]},{"name":"Spot Shooting","diff":"intermediate","time":"8 min","avg":480,"desc":"Five spots, twenty shots each. Track your percentage from all angles.","steps":["Mark 5 spots: left corner, left wing, top of key, right wing, right corner","Take 20 shots from each spot \u2014 track your makes","Catch-and-shoot only, no pump fakes","Focus on quick release and consistent footwork","Goal: 70%+ from each spot before moving to off-the-dribble"]},{"name":"3-2-1 Shooting","diff":"advanced","time":"6 min","avg":360,"desc":"Shoot under pressure. Make 3 threes, 2 mid-range, 1 layup as fast as possible.","steps":["Start at the top of the key","Sprint to your spot, shoot 3-pointer 3 times from different spots","Move to the elbow and make 2 mid-range jumpers","Attack the rim for 1 layup with your weak hand","Rest 30 seconds and repeat 3 times total"]}],"FOOTWORK":[{"name":"Jab Step Series","diff":"intermediate","time":"5 min","avg":300,"desc":"Triple threat to jab step to attack. Forces the defender to respect your shot.","steps":["Stand in triple threat \u2014 ball in, knees bent","Throw a jab step to the right \u2014 hard, aggressive, sell it","If they respect it, pull back and shoot","If they hold, crossover and attack to your left","Alternate: jab right go left, jab left go right, jab then shoot"]},{"name":"Pivot Progression","diff":"beginner","time":"4 min","avg":240,"desc":"Forward and reverse pivots from the post and mid-range. Protects the ball.","steps":["Catch a pass on the wing and establish pivot foot","Perform 5 forward pivots \u2014 chin the ball, protect with your body","Perform 5 reverse pivots \u2014 swing the free foot behind","Combine: forward pivot, pass fake, reverse pivot, shot","Move to different spots: elbow, high post, low post"]},{"name":"Euro Step Finish","diff":"advanced","time":"6 min","avg":360,"desc":"Attack the lane, plant one foot, lateral step the other way, finish.","steps":["Dribble hard toward the right side of the basket","Take a long gather step with your left foot toward the defense","Without dribbling, step your right foot to the other side","Your body is now on the opposite side of the defender","Finish with a soft layup or reverse \u2014 practice both sides"]},{"name":"Cone Footwork Circuit","diff":"intermediate","time":"7 min","avg":420,"desc":"Five cone circuit training every directional change in a game.","steps":["Set 5 cones in a cross pattern \u2014 center, north, south, east, west","Sprint from center to each cone and back","Lateral shuffle: east cone to center to west cone \u2014 20 seconds","Defensive slide: face one direction, slide to each cone","Finish with backpedal: run to north cone, backpedal to start"]}],"FINISHING":[{"name":"Reverse Layup","diff":"beginner","time":"4 min","avg":240,"desc":"Attack baseline, use the rim as protection, finish on the far side.","steps":["Dribble hard from the right wing toward the baseline","Take your last dribble before the block and gather","Continue past the backboard to the other side of the rim","Extend your left hand up \u2014 soft touch off the high square","Practice both sides: right side = left hand, left side = right hand"]},{"name":"Floater Series","diff":"intermediate","time":"6 min","avg":360,"desc":"The great equalizer against shot blockers. High-arcing shot over big men.","steps":["Dribble hard from the 3-point line toward the paint","Take a 1-2 step gather: right foot, left foot, then release","At release, high release point off the glass or front rim","The ball should arc high \u2014 come straight down through the net","Work both sides of the lane and different distances"]},{"name":"Contact Layup","diff":"advanced","time":"5 min","avg":300,"desc":"Use a pad or partner to simulate contact. Finishing through contact is a skill.","steps":["Have a partner or use a foam pad at the rim","Drive at full speed toward the basket","At contact, brace your core and keep your arm extended","Do not pull the ball down \u2014 extend through the contact","Practice: strong-side, weak-side, reverse, floater with contact"]},{"name":"Drop Step Finish","diff":"intermediate","time":"5 min","avg":300,"desc":"Catch on the block, feel where the defender is, drop step, finish strong.","steps":["Catch the ball on the right low block in good post position","Seal the defender \u2014 feel where they are with your back","If they are on your right side, drop your right foot to the baseline","Swing that foot behind you and power toward the rim","Finish with a strong two-handed layup or short bank shot"]}],"COURT VISION":[{"name":"Read the Defense Drill","diff":"beginner","time":"5 min","avg":300,"desc":"Scan the full court before every dribble. Trains your eyes to find the open player.","steps":["Stand at the top of the key with 3 teammates at different spots","Before you dribble, call out where each defender is","Your coach moves defenders while you keep your head up","Make the correct pass based on your read \u2014 no looking at the ball","Progress: add defenders who move, then go live 5-on-5"]},{"name":"5-Pass Before Shot","diff":"beginner","time":"8 min","avg":480,"desc":"The team must make 5 passes before anyone can shoot. Forces constant ball movement and vision.","steps":["Set up a 4-on-4 or 5-on-5 half-court situation","Defense cannot steal \u2014 they just force reads","Offense must complete 5 passes before taking any shot","After 5 passes, any player can shoot at any time","Track: how many passes are you completing per possession?"]},{"name":"3-Man Weave Passing","diff":"intermediate","time":"6 min","avg":360,"desc":"Three players, constant passing while running the length of the court. No dribbles.","steps":["Three players line up on the baseline spread across the court","Middle player passes to either side and cuts behind the receiver","The receiver passes to the cutting middle player on the other side","Continue this weave down the court at full speed","Finish with a layup \u2014 the passer cannot take the final shot"]},{"name":"Back-to-the-Ball Passes","diff":"advanced","time":"5 min","avg":300,"desc":"Receiver has their back turned. Passer must time the call perfectly so receiver catches and shoots in rhythm.","steps":["Shooter stands at the 3-point line with their back to the passer","Passer calls out a signal \u2014 shooter spins, catches, and shoots","The timing is everything \u2014 passer must throw to where they will be","Progress: add a closeout defender after the pass is made","Goal: catch and shoot in under 1 second from the call"]},{"name":"Skip Pass + Shoot","diff":"intermediate","time":"5 min","avg":300,"desc":"Swing the ball from one side to the far corner skip pass. Trains weak-side awareness.","steps":["Ball on the left wing, cutter in the lane, shooter in the right corner","Left wing drives \u2014 forces help defense to collapse toward the ball","As help collapses, skip pass to the right corner shooter","Corner shooter catches in their pocket and fires immediately","Add a real closeout defender on the corner shooter to elevate the read"]},{"name":"Dribble Pick-Up Read","diff":"advanced","time":"7 min","avg":420,"desc":"Drive into the paint, pick up your dribble, and make the correct decision: shoot, pass, or reset.","steps":["Drive hard to the paint from the wing and pick up your dribble","Coach signals: 0 = shoot the floater, 1 = pass to corner, 2 = pass to trailer","You have 3 seconds to make the correct read \u2014 then execute","The decision must be made while you are still in the air or just landing","Progress: add live defenders and let the read happen organically"]}],"DEFENSE":[{"name":"Defensive Slide","diff":"beginner","time":"4 min","avg":240,"desc":"The fundamental defensive footwork. Feet never cross, always in athletic stance.","steps":["Get in athletic stance: wide base, hips down, hands active","Slide right: push off your left foot, land on your right","Slide left: push off your right foot, land on your left","Do this across the full lane width \u2014 10 reps each direction","Add a closeout at each end: sprint 3 steps and chop to stance"]},{"name":"Closeout Drill","diff":"intermediate","time":"5 min","avg":300,"desc":"Sprint at the shooter, chop your feet, contest without fouling.","steps":["Defender starts under the basket, offensive player at 3-point line","Pass to the offensive player \u2014 defender sprints full speed","At 1-2 feet away, chop feet quickly and get a hand up","The offensive player can shoot, drive left, or drive right","Contest without fouling \u2014 hand up, not on the ball"]},{"name":"Ball Pressure","diff":"advanced","time":"6 min","avg":360,"desc":"Pressure the ball handler for 10 seconds without reaching.","steps":["1-on-1: offensive player in half court, defender applies full pressure","Defender: stay in front, hands low and active \u2014 no reaching","Goal: force a bad pass, traveling violation, or 5-second call","Offense: try to dribble past and score within 10 seconds","Rotate every 2 possessions \u2014 track how often defense wins"]},{"name":"Help Rotation Drill","diff":"intermediate","time":"7 min","avg":420,"desc":"3-on-3 where defense must rotate on every drive. No one gives up a layup.","steps":["Set up 3-on-3 half court","When the ball drives, the nearest defender must provide immediate help","The remaining defenders rotate to cover the open players","Offense scores by getting a layup or an open 3 after rotation breaks down","Defenses that give up layups run a sprint \u2014 make the rotation automatic"]}],"CONDITIONING":[{"name":"Suicide Sprints","diff":"intermediate","time":"6 min","avg":60,"desc":"The classic basketball conditioning test.","steps":["Start on the baseline in athletic ready position","Sprint to the near free-throw line, touch it, sprint back","Sprint to half court, touch, back to baseline","Sprint to the far free-throw line, touch, back","Sprint to the far baseline, touch, sprint all the way back \u2014 record your time"]},{"name":"17s","diff":"advanced","time":"5 min","avg":60,"desc":"Sprint baseline to baseline 17 times in under 60 seconds.","steps":["Line up on the baseline with a timer","Sprint full court to the other baseline \u2014 that is 1","Touch the line and sprint back \u2014 that is 2","Continue until you reach 17 lengths","Goal: under 60 seconds \u2014 rest 90 seconds between sets"]},{"name":"Jump Rope Combos","diff":"beginner","time":"6 min","avg":360,"desc":"Jump rope builds ankle strength, timing, and endurance.","steps":["2 minutes: regular two-foot jumps at medium pace","1 minute: alternate feet \u2014 simulate running in place","1 minute: high knees \u2014 bring knees to waist height","1 minute: double-unders if possible","30 seconds: max speed \u2014 as fast as you can hold form"]}],"PASSING":[{"name":"Wall Passing","diff":"beginner","time":"5 min","avg":300,"desc":"Use a wall to work all pass types. Builds accuracy and quick release.","steps":["Stand 6 feet from a solid wall","Chest pass: step into it, thumbs turn down at release \u2014 30 reps","Bounce pass: aim for the 2/3 point on the wall \u2014 30 reps","Overhead pass: high release, flick wrists down \u2014 20 reps","One-hand push pass off-hand: 20 reps"]},{"name":"No-Look Pass","diff":"advanced","time":"6 min","avg":360,"desc":"Look one way, pass the other. Builds court vision and deceives defenders.","steps":["Stand at the top of the key with a partner on each wing","Look directly at the right partner \u2014 pass to the left","Hold your gaze until the last moment before shifting eyes to target","Start slow \u2014 the fake must be believable before you add speed","Progress: add a live 1-on-1 defender guarding the passer"]},{"name":"Drive and Kick","diff":"intermediate","time":"7 min","avg":420,"desc":"Drive, draw the help defender, kick to the open teammate.","steps":["Start at the top of the key with 2 partners on the wings","Drive hard to one side \u2014 force both partners to react","As help defense commits, kick to the open wing","The receiver immediately shoots or makes the extra pass","Rotate positions after every 3 drives"]}]};
+const POSITIONS={"PG":{"name":"Point Guard","icon":"\ud83c\udfae","role":"Floor General","desc":"The PG controls the tempo, runs the offense, and creates for teammates. Master ball handling, court vision, and decision-making.","drills":[{"name":"Full-Court Dribble Push","diff":"intermediate","time":"5 min","avg":300,"desc":"Dribble full court at max speed with your weak hand only. Builds ball security at pace.","steps":["Start on the baseline with the ball in your weak hand","Push the ball as fast as possible to the other end","No fumbles, no picking it up \u2014 constant dribble","Return with your strong hand at the same pace","Alternate hands each rep \u2014 6 reps total"]},{"name":"Pick-and-Roll Decision","diff":"intermediate","time":"8 min","avg":480,"desc":"Ball handler comes off a screen and reads: reject, turn corner, hit the roller, or pull up.","steps":["Set up with a screener and two corner shooters","Come off the screen at full speed \u2014 read the defense","Option 1: corner opens \u2014 skip pass corner","Option 2: roller opens \u2014 hit the roller diving to the rim","Option 3: both covered \u2014 pull up or attack the corner defender"]},{"name":"Change-of-Pace Circuit","diff":"advanced","time":"6 min","avg":360,"desc":"Alternate full speed and walking pace every 3 dribbles. Trains rhythm changes that break defenders.","steps":["Walk with the ball for 3 dribbles \u2014 completely calm","Explode at full speed for the next 3 dribbles","Walk again \u2014 completely calm, controlled","Explode again \u2014 keep alternating the full length of the court","The slower your walk pace, the more effective the speed burst"]},{"name":"Half-Court Trap Escape","diff":"advanced","time":"5 min","avg":300,"desc":"Get into a simulated half-court trap and find the escape pass before the 5-count.","steps":["Two defenders set up to trap the ball handler at half court","Ball handler must split the trap or find the safety valve in 5 seconds","Escape options: split the double team, lob over the top, bounce through","If trapped, call timeout \u2014 that is the correct play, not a turnover","Rotate defenders every 2 possessions"]},{"name":"Transition PG Drill","diff":"intermediate","time":"6 min","avg":360,"desc":"Push the ball in transition, read the numbers advantage, make the right decision.","steps":["Start a defensive rebound at one end","Push the ball in transition at full speed","Read: is it a 2-on-1, 3-on-2, or equal numbers?","In a 2-on-1: attack the rim and dish only if the defender commits","In a 3-on-2: hit the trailer for the 3 if the first wave is stopped"]},{"name":"Assist-to-Turnover Challenge","diff":"advanced","time":"10 min","avg":600,"desc":"Play 5-on-5. PG must finish with at least 3 assists for every turnover. Builds decision discipline.","steps":["Run 5-on-5 half court for 10 minutes","Track every assist and turnover the PG makes","Goal: 3:1 assist-to-turnover ratio","Every turnover: the whole team runs a sprint \u2014 accountability","Debrief after: which turnovers were forced, which were mistakes?"]}]},"SG":{"name":"Shooting Guard","icon":"\ud83c\udfaf","role":"Scorer","desc":"The SG is a primary scorer who can create off the dribble and shoot off screens. Master shot creation, off-ball movement, and attacking closeouts.","drills":[{"name":"Curl Cut Shooting","diff":"beginner","time":"6 min","avg":360,"desc":"Come off a screen with a tight curl and shoot in rhythm. The SG bread and butter.","steps":["Set a cone at the elbow as a screen","Sprint toward the cone, curl tightly around it","Catch the pass in your shooting pocket from a partner or machine","Shoot immediately \u2014 no extra dribbles","Progress: add a live closeout defender after the catch"]},{"name":"Off-the-Dribble Pull-Up","diff":"intermediate","time":"7 min","avg":420,"desc":"Create your own shot off 1-2 dribbles from the wing. The most important SG skill.","steps":["Start at the wing in triple threat","One hard dribble right \u2014 pull up from the elbow","One hard dribble left \u2014 pull up from the other elbow","Add a jab step before the single dribble","Track your percentage \u2014 goal is 60%+ on pull-ups"]},{"name":"Flare Screen Shooting","diff":"intermediate","time":"6 min","avg":360,"desc":"Read the flare screen, use it to get open, and fire immediately. Creates open 3s in every offense.","steps":["Position yourself on the weak side wing","Sprint hard toward the corner to force the defender low","Plant and flare off the screen to the wing or top of the key","The harder you sell the corner cut, the more space the flare creates","Catch and shoot \u2014 the window is under 1 second"]},{"name":"Iverson Cut Drill","diff":"intermediate","time":"5 min","avg":300,"desc":"Cut hard baseline to baseline through the lane, catch, and shoot or attack in one motion.","steps":["Start on the left wing \u2014 cut hard baseline across the lane","Come out on the right wing at full speed \u2014 catch the pass","Immediately shoot or attack the closeout \u2014 no extra dribbles","The whole drill is one motion: cut, catch, score","Alternate: sometimes shoot, sometimes attack to keep defenders honest"]},{"name":"Rejection Shooting","diff":"advanced","time":"6 min","avg":360,"desc":"Reject the screen and attack the opposite direction. Keeps defenders from anticipating curls.","steps":["Set up a ball screen on the wing","Instead of curling, reject the screen and go baseline","Attack the basket off the rejection and finish","Or pull up for the mid-range off the rejection","Mix: alternate between using and rejecting screens each rep"]},{"name":"45-Second Shooting Test","diff":"advanced","time":"5 min","avg":45,"desc":"How many shots can you make in 45 seconds from 5 spots? Pure shot-making under pressure.","steps":["Place balls at 5 spots around the 3-point line","Start the timer \u2014 shoot from each spot, collect your own rebound","Move to the next spot after every shot \u2014 no standing at one spot","Count your makes \u2014 track week over week","Goal: 12+ makes in 45 seconds from 5 spots"]}]},"SF":{"name":"Small Forward","icon":"\u26a1","role":"Two-Way Wing","desc":"The SF must do everything \u2014 defend multiple positions, score from all three levels, and rebound. Master versatility, cutting, and mid-range creation.","drills":[{"name":"Three-Level Scoring Drill","diff":"intermediate","time":"8 min","avg":480,"desc":"Score at the rim, mid-range, and three-point line in one drill. SF must be dangerous at all three.","steps":["Start with a layup \u2014 right side, left side, both hands","Move to mid-range: elbow pull-up from both elbows","Move to the arc: catch-and-shoot from both wings and top","Track your percentage at each level","Goal: 80% layups, 60% mid-range, 45%+ three-pointers"]},{"name":"Backdoor Cut Finish","diff":"beginner","time":"5 min","avg":300,"desc":"Read the over-playing defender, cut backdoor, and finish the lob. One of the highest percentage shots in basketball.","steps":["Position yourself on the wing with a defender denying the pass","Take two steps toward the ball as if receiving it","When the defender over-commits, cut hard to the basket","Catch the lob from your partner and finish with a layup","Practice both sides \u2014 left and right backdoor cuts"]},{"name":"Drive-Kick-Reattack","diff":"intermediate","time":"7 min","avg":420,"desc":"Drive, kick to the corner, the corner pass-fakes, you cut back to reattack. Tests off-ball awareness.","steps":["Wing drives, kicks to the corner shooter","Corner pump fakes the closeout \u2014 does NOT shoot","Ball is returned to the wing cutter reattacking","Wing attacks the second closeout for a midrange or layup","Progress: do this live 3-on-3 with real defense"]},{"name":"Post-Up Wing Scoring","diff":"intermediate","time":"6 min","avg":360,"desc":"Establish post position from the wing, seal your defender, and score in the mid-post.","steps":["Catch the ball at the wing and immediately attack the mid-post","Establish position with your back to the basket","Read the defender: baseline or middle?","Baseline: drop step and power finish","Middle: turnaround jumper or hook shot over the top"]},{"name":"Contest-and-Rebound Drill","diff":"advanced","time":"6 min","avg":360,"desc":"Close out on the shooter, contest the shot, and immediately box out and rebound. SF must do both.","steps":["Defender starts under the basket \u2014 shooter starts at the arc","Pass is made to the shooter \u2014 defender closes out","Shooter shoots \u2014 defender must contest AND box out AND rebound","This is one rep \u2014 do 20 reps each side","Track how many contested rebounds you secure out of 20"]},{"name":"Read the Cutter","diff":"advanced","time":"5 min","avg":300,"desc":"SF catches on the wing and reads: is the cutter going backdoor, curl, or flare? Hit the right cut.","steps":["Catch the ball on the wing","A teammate cuts through the lane \u2014 choose their cut based on where the defender is","If the cutter goes backdoor \u2014 lob immediately","If the cutter curls \u2014 hit them in their pocket","If the cutter flares \u2014 skip to the arc \u2014 no hesitation"]}]},"PF":{"name":"Power Forward","icon":"\ud83e\uddbe","role":"Interior Force","desc":"The PF dominates the paint, sets hard screens, and can stretch the floor. Master post moves, rebounding, and pick-and-pop situations.","drills":[{"name":"Box Out & Secure","diff":"beginner","time":"5 min","avg":300,"desc":"Make contact, seal the defender, and secure every rebound. Toughness is a skill.","steps":["Defender takes a shot \u2014 two offensive rebounders and one defensive rebounder under the basket","On the shot, both offensive players must be boxed out by the one defender","Defender: make contact first, then find the ball","Every rebound secured is one point for the defense","First to 10 points \u2014 this is a competitive drill"]},{"name":"Pick-and-Pop Shooting","diff":"intermediate","time":"6 min","avg":360,"desc":"Set a hard screen, pop to the 3-point line or mid-range, and shoot. Modern PF essential skill.","steps":["Set a hard ball screen on the guard","As the guard turns the corner, pop to the 3-point line or elbow","Receive the pass in your shooting pocket","Shoot immediately or attack one dribble closeout","Track your pop shooting percentage \u2014 goal: 40%+ from 3"]},{"name":"Post Footwork 5-Move","diff":"intermediate","time":"8 min","avg":480,"desc":"Five consecutive post moves with no breaks. Drop step, hook, turnaround, up-and-under, fadeaway.","steps":["Catch on the right block \u2014 drop step baseline","Catch on the left block \u2014 drop step middle","Catch on the right block \u2014 hook shot over the left shoulder","Catch on the left elbow \u2014 turnaround jumper","Catch on the right mid-post \u2014 fadeaway baseline \u2014 that is one full cycle"]},{"name":"Putback Rebounder","diff":"intermediate","time":"5 min","avg":300,"desc":"Jump for the offensive rebound and put it back immediately. No dribble, no resetting \u2014 two hands strong.","steps":["Partner misses a shot intentionally","You must tip or catch the ball and put it back in one motion","Both hands on the ball \u2014 no one-hand tips until you master two hands","Track your putback percentage \u2014 goal: 15 for 20","Progress: add a defender fighting for the same rebound"]},{"name":"High-Low Pass & Finish","diff":"advanced","time":"6 min","avg":360,"desc":"High post catches, reads the low post, hits the entry pass, and low post finishes. Two-man game.","steps":["High post player catches at the elbow","Low post player seals their defender on the block","High post reads: is the seal clean? If yes, throw the entry pass","Low post catches and immediately goes to work: drop step or up-and-under","If the seal breaks, high post attacks off the dribble instead"]},{"name":"Screen & Dive Timing","diff":"advanced","time":"7 min","avg":420,"desc":"Set the screen, dive to the rim at the exact right moment, and catch the lob for the finish.","steps":["Set a hard ball screen on the perimeter","Read the ball handler coming off: are they turning the corner?","If yes, seal your defender and dive hard to the rim","Time your dive so you arrive as the pass arrives","Finish with two hands \u2014 dunks, layups, or power moves"]}]},"C":{"name":"Center","icon":"\ud83c\udfdb\ufe0f","role":"Anchor","desc":"The Center anchors the defense, dominates the paint, and operates as the primary interior scorer. Master post footwork, rim protection, and outlet passing.","drills":[{"name":"Mikan Drill","diff":"beginner","time":"4 min","avg":240,"desc":"Alternating hook shots from each block. The most fundamental post finishing drill.","steps":["Stand on the right block under the basket","Hook the ball off the backboard with your right hand","Without catching, redirect to the left block","Hook with your left hand off the backboard","Go continuously \u2014 aim for 20 in a row without missing"]},{"name":"Rim Protection Drill","diff":"advanced","time":"6 min","avg":360,"desc":"Stay on your feet, time your jump, and alter or block shots without fouling.","steps":["Defender starts on the block \u2014 attacker drives from the wing","Defender must stay upright until the attacker leaves their feet","Jump straight up \u2014 do not reach across the body or foul","Goal: alter the shot so it misses, not necessarily block it","Track your foul-to-block ratio \u2014 clean contests only"]},{"name":"Outlet Pass Drill","diff":"beginner","time":"5 min","avg":300,"desc":"Secure the defensive rebound and immediately fire the outlet pass to start the break.","steps":["Center secures the rebound with two hands \u2014 chin the ball","Pivot away from traffic toward the sideline","Find the guard cutting up the sideline \u2014 throw a crisp outlet pass","The pass should land in their hands at full stride \u2014 not in front of them","Progress: add a defender contesting the outlet to simulate pressure"]},{"name":"Drop Step Power Finish","diff":"intermediate","time":"5 min","avg":300,"desc":"The fundamental center post move. Read which shoulder the defender is on and attack the baseline.","steps":["Catch the ball on the block with your back to the basket","Feel where the defender is \u2014 left shoulder or right shoulder?","Drop step away from them \u2014 foot swings behind, body turns","Take one power dribble toward the rim","Finish with two hands or a power layup \u2014 attack the contact"]},{"name":"Defensive Positioning Slides","diff":"beginner","time":"5 min","avg":300,"desc":"Move from block to block and to the paint keeping proper defensive position on the ball.","steps":["Start in the paint in defensive stance","Ball moves to the left wing \u2014 step and establish help position","Ball moves to the corner \u2014 close out on the corner or drop deeper","Ball enters the post \u2014 come and double or stay on your man","The coach calls out ball position \u2014 you must have correct positioning before they count to 3"]},{"name":"Lob Catch & Finish","diff":"intermediate","time":"5 min","avg":300,"desc":"Catch alley-oops and high entry passes in traffic and finish explosively.","steps":["Partner throws a lob to the rim area","Center must time the jump and catch at the highest point","Finish with a two-handed dunk, power dunk, or reverse layup","Progress: add a defender jumping with you to contest","Track your lob catch percentage \u2014 goal: 18 for 20"]}]}};
+const TECH_SECTIONS=[{"title":"Screens","icon":"\ud83e\uddf1","desc":"The art of setting and using screens. The most underrated skill in basketball.","color":"t-bl","items":[{"name":"Ball Screen","cat":"OFF-BALL","desc":"A screen set directly on the ball handler's defender to create separation or a mismatch.","steps":["Screener sprints from the weak side to set the screen","Plant both feet \u2014 make solid contact with the defender","Ball handler waits for the screen to be set \u2014 do not leave early","Attack the screen at the defender's outside shoulder \u2014 force contact","Read: does the defender go over or under? Adjust accordingly"],"yt":"basketball ball screen technique"},{"name":"Off-Ball Screen","cat":"OFF-BALL","desc":"A screen away from the ball to free up a cutter or shooter. Creates mismatches and open shots.","steps":["Screener approaches the defender from a 90-degree angle \u2014 never from behind","Set the screen wide enough so the cutter has room to use it","Cutter reads the screen: curl if the defender goes low, fade if they go high","After setting, immediately look for your own offensive opportunity","Communication: call your teammate's name so they know the screen is coming"],"yt":"off ball screen basketball"},{"name":"Flare Screen","cat":"SHOOTING","desc":"A screen set to push a shooter away from the ball. Creates open 3s from the weak side.","steps":["Screener positions themselves in the path of the defensive player","Shooter walks their defender toward the baseline to set up the screen","Plant your feet and let the defender run into you","Shooter flares hard to the 3-point line or wing","Passer hits the shooter in rhythm \u2014 the shot must come quickly"],"yt":"flare screen basketball"},{"name":"Back Screen","cat":"CUTTING","desc":"Set a screen on the back of a defender to free a cutter to the rim. High percentage basket.","steps":["Screener approaches from the ball side toward the help-side defender","Set the screen on the back of the help defender \u2014 they cannot see you coming","Cutter times their cut to arrive as the screen is set","Lob pass to the rim if the cut is clean","Screener slips to the weak side after \u2014 do not stand still"],"yt":"back screen basketball"},{"name":"Pin-Down Screen","cat":"SHOOTING","desc":"A screen set near the basket pushing a player up to the 3-point line. Classic SG and SF action.","steps":["Screener positions at the block facing the basket","Wing player walks their defender toward the baseline or corner","Screener pins the defender \u2014 wide stance, arms tight to body","Wing cuts off the screen tight \u2014 shoulder to the screener's shoulder","Catch and shoot immediately off the cut \u2014 no hesitation"],"yt":"pin down screen basketball"}]},{"title":"Pick and Roll","icon":"\ud83d\udd04","desc":"The most unstoppable two-man action in basketball when executed correctly.","color":"t-co","items":[{"name":"Basic Pick and Roll","cat":"BALL HANDLER","desc":"Ball handler comes off the screen and reads the defense. Go-to action for every team.","steps":["Guard dribbles toward the screener \u2014 make the defender move","Screener sets a hard screen \u2014 shoulder to the defender's chest","Guard comes off the screen tight \u2014 hip to the screener's hip","Read the defense: defender goes under \u2014 pull up. Goes over \u2014 turn the corner","Hit the roller if help collapses. Kick to the corner if the third man rotates"],"yt":"pick and roll basketball basics"},{"name":"Pick and Pop","cat":"SCREENER","desc":"After setting the screen, the big pops out to the 3-point line instead of rolling to the rim.","steps":["Set a hard screen \u2014 make the ball handler's defender work","Instead of rolling, pop immediately to the arc or elbow","Catch the pass in your shooting pocket \u2014 be ready to shoot","If the closeout comes hard, attack one dribble for the mid-range","Pop shooters who score force the defense to guard the screen differently"],"yt":"pick and pop basketball"},{"name":"Reject the Screen","cat":"BALL HANDLER","desc":"Attack baseline before the screen is set to take the defense by surprise.","steps":["Dribble toward the screen as if you will use it","Read: is the defender pre-switching or going over the screen?","Before the screen arrives, cut hard baseline in the opposite direction","The defender who was anticipating the screen is now out of position","Attack the basket before anyone can rotate"],"yt":"reject ball screen basketball"},{"name":"Slip the Screen","cat":"SCREENER","desc":"Screener fakes setting the screen but slips to the rim before the defender can react.","steps":["Approach the ball handler as if setting a screen","Feel if the defender is going to switch or fight over","Before contact is made, cut hard to the rim","The switching defender is no longer between you and the basket","Catch the quick pass and finish before anyone rotates"],"yt":"slip screen basketball"},{"name":"Spain Pick and Roll","cat":"ADVANCED","desc":"Ball screen combined with a back screen on the roller's defender. Creates a near-unguardable lob or pull-up.","steps":["Guard runs pick and roll \u2014 screener sets ball screen and rolls","A third player sets a back screen on the defender guarding the roller","The roller is now double-screened \u2014 completely free at the rim","Guard reads: is the lob open? Is the pull-up open?","This action requires a passer with vision and a roller with timing"],"yt":"spain pick and roll basketball"}]},{"title":"Cutting","icon":"\u2702\ufe0f","desc":"Purposeful movement without the ball that creates layups, open shots, and defensive confusion.","color":"t-fi","items":[{"name":"V-Cut","cat":"BASIC","desc":"A two-direction cut that shakes a defender. Walk toward the basket, then explode to the ball.","steps":["Walk your defender toward the basket \u2014 make them move with you","When they commit to cutting off the backdoor, plant hard","Push off your inside foot and cut to the ball","Catch in your shooting pocket \u2014 be ready to shoot or attack","The harder you sell the first step, the more space you create"],"yt":"v cut basketball"},{"name":"L-Cut","cat":"BASIC","desc":"Cut down the lane and then cut perpendicular to the ball. Creates space at the elbow.","steps":["Start on the wing and cut hard toward the baseline","When you reach the block, cut 90 degrees toward the ball","You should arrive at the elbow or mid-post area","Catch and face up \u2014 read: shoot, drive, or pass","L-cuts are most effective when set up with a ball screen or screen action"],"yt":"l cut basketball"},{"name":"Backdoor Cut","cat":"READ","desc":"When the defender is over-playing the passing lane, cut behind them to the rim.","steps":["Position yourself on the wing and observe your defender","If they are denying the pass and leaning toward the ball \u2014 set it up","Take one step toward the ball as if receiving it","When they over-commit, cut hard backdoor to the rim","The passer must throw the lob on time \u2014 this is a read, not a set play"],"yt":"backdoor cut basketball"},{"name":"Curl Cut","cat":"SCREEN","desc":"Come off a screen by curling tightly toward the basket. Best when the defender tries to go under.","steps":["Walk your defender into the screen \u2014 make them lean away","When the defender goes under the screen, curl tightly off it","The curl brings you toward the basket \u2014 not away from it","Catch in the paint or at the elbow facing the rim","If no shot, attack immediately \u2014 the curl only works at speed"],"yt":"curl cut basketball"},{"name":"Fade Cut","cat":"SCREEN","desc":"Come off a screen by fading away to the 3-point line. Best when the defender tries to go over.","steps":["Set up the curl cut \u2014 make the defender expect the curl","When the defender fights over the screen to take away the curl, fade","Push off your inside foot and fade to the arc","Catch in your shooting pocket \u2014 be ready to shoot immediately","The fade only works if you sold the curl first"],"yt":"fade cut basketball"}]},{"title":"Fast Break","icon":"\u26a1","desc":"Score before the defense can set. The fastest, highest-percentage possessions in basketball.","color":"t-pu","items":[{"name":"2-on-1 Break","cat":"NUMBERS","desc":"Two attackers versus one defender. Should result in a score almost every time.","steps":["Ball handler attacks the defender \u2014 force them to commit","The moment the defender's feet move toward you, pass to the trailer","Trailer catches and finishes the layup \u2014 do not over-pass","If the defender doesn't commit, the ball handler finishes","Never stand still \u2014 the trailer must be moving to the rim before the pass"],"yt":"2 on 1 fast break basketball"},{"name":"3-on-2 Break","cat":"NUMBERS","desc":"Three attackers versus two defenders. Attack quickly before the third defender gets back.","steps":["Middle ball handler attacks the two defenders","Force the back defender to commit to the ball or drop back","If back defender takes the ball, pass to either wing for the layup","If back defender stays, pull up for the mid-range jumper","The wings must sprint the lanes \u2014 no standing watching the ball handler"],"yt":"3 on 2 fast break basketball"},{"name":"Secondary Break","cat":"TRANSITION","desc":"When the fast break is stopped, run secondary break actions before the defense fully sets.","steps":["Push the ball in transition after the primary break is stopped","Run a quick pick-and-roll or dribble hand-off before the defense sets","Attack the unset defense \u2014 make them guard in transition, not in their sets","If nothing is open, run your half-court offense \u2014 do not force it","The best secondary break teams score 3-4 extra points per game this way"],"yt":"secondary break basketball"}]},{"title":"Zone Offense","icon":"\ud83d\uddfa\ufe0f","desc":"Attack a zone defense by moving the ball quickly, finding the gaps, and crashing the offensive glass.","color":"t-tr","items":[{"name":"Attack the Gaps","cat":"2-3 ZONE","desc":"Probe the gaps in the 2-3 zone to force defenders to choose who covers the ball.","steps":["Pass quickly around the perimeter \u2014 make the zone shift","Look for the gap between the top two defenders and the back three","When you see the gap, dribble-attack it immediately","The zone must collapse \u2014 kick to the open corner or wing","Always have a shooter in both corners when attacking a 2-3 zone"],"yt":"attack 2-3 zone basketball"},{"name":"High-Low Zone Attack","cat":"2-3 ZONE","desc":"Flash a player to the high post to receive a pass, then hit the low post for the easy finish.","steps":["Ball on the wing \u2014 flash a player to the elbow or high post","If they catch at the high post, the low-post player seals their defender","High post hits the low post entry pass \u2014 guaranteed catch if done correctly","Low post finishes before the weak-side defender can rotate","If the high-post is denied, skip pass to the weak-side corner instead"],"yt":"high low zone offense basketball"},{"name":"Short Corner Attack","cat":"1-3-1 ZONE","desc":"Occupy the short corner to hold a zone defender, then hit cutters through the middle.","steps":["Post a player in the short corner (baseline, between the lane and the corner)","The short corner player holds the baseline zone defender in place","Ball on the wing \u2014 the lane is now open","Cut through the lane to receive the pass \u2014 the zone has a hole","Finish the layup or draw the foul \u2014 the zone cannot cover this if timed correctly"],"yt":"short corner zone offense basketball"}]}];
+const MOVE_SECTIONS=[{"id":"triple","title":"Triple Threat","icon":"\u26a1","tag":"t-tr","moves":[{"name":"Jab Step","yt":"jab step basketball Kobe Bryant","desc":"A short explosive step to test the defender's reaction. Foundation of all triple threat attacks.","steps":["Stand in triple threat: knees bent, ball protected, feet shoulder-width","Jab your front foot toward the defender \u2014 short, quick, aggressive","Watch how they react: do their feet move? Do they lean?","If they back off, pull up for the jump shot","If they hold, cross over and attack to the open side"]},{"name":"Pump Fake","yt":"pump fake basketball technique","desc":"Simulate a shot to get the defender airborne, then attack or shoot over them.","steps":["Start in triple threat, ball loaded in shooting position","Lift the ball as if shooting \u2014 eyes up, sell the fake completely","Keep your pivot foot planted \u2014 do not jump","When the defender leaves their feet, drive past or draw the foul","You can also pull up for a real shot after they land"]},{"name":"Rip Through","yt":"rip through basketball move","desc":"Swing the ball through the defender's arms to initiate contact and create a foul or driving lane.","steps":["Stand in triple threat with the defender hand-checking you","Lower the ball and swing it in a ripping motion from one side to the other","Step through aggressively as you rip \u2014 get your shoulder past the defender","Use the contact: draw the foul or create separation","Finish strong at the rim or pull up at the elbow"]},{"name":"Step Across","yt":"step across triple threat basketball","desc":"A lateral step that repositions your body to attack a different angle.","steps":["Stand in triple threat with the defender denying one side","Pivot on your back foot and step across your body to the other side","This repositions your attack angle without wasting your dribble","As you step across, the defender must adjust \u2014 attack before they do","Combine with a jab first: jab one way, step across the other"]}]},{"id":"handling","title":"Ball Handling","icon":"\ud83c\udfc0","tag":"t-bh","moves":[{"name":"Crossover","yt":"crossover dribble basketball tutorial","desc":"Transfer the ball from one hand to the other in front of your body. Foundation of all combo moves.","steps":["Start with the ball in your right hand, low dribble","As the defender commits right, push the ball to your left","The ball should cross just above the floor \u2014 low crossover beats defenders","As you cross, your body shifts left to create separation","Accelerate past the defender immediately after the crossover"]},{"name":"Between the Legs","yt":"between the legs dribble basketball","desc":"Dribble the ball between your legs to change hands. Protects the ball from reaching defenders.","steps":["Dribble in your right hand and step forward with your left foot","Push the ball through the gap between your legs to your left hand","Your left hand receives behind your left leg \u2014 keep it low","Continue moving \u2014 between the legs only works in motion","Practice slow, then add speed; always keep knees bent"]},{"name":"Behind the Back","yt":"behind the back dribble basketball","desc":"Swing the ball behind your back to switch hands. Protects the ball and can freeze defenders.","steps":["Dribble with your right hand while moving forward","As you step with your left foot, swing the ball around your right hip","The ball travels behind your back to your left hand","Left hand receives the ball on the left side of your body","Practice the motion slowly first \u2014 speed comes with repetition"]},{"name":"In-and-Out","yt":"in and out dribble basketball","desc":"Fake a crossover by sending the ball outside then snapping it back. Freezes defenders who bite on fakes.","steps":["Dribble toward the defender with your right hand","Push the ball outside as if crossing over to your left","Before it leaves your right hand, cup it back to your right side","The defender shifts \u2014 you go right with speed","Works best followed by a hard drive or pull-up jumper"]},{"name":"Hesitation (Hesi)","yt":"hesitation dribble basketball","desc":"Change your pace drastically to freeze the defender, then explode past them.","steps":["Dribble toward the defender at 75% speed","Abruptly slow down and stand up slightly \u2014 look to pass","When their feet stop moving, attack at 100% speed","The move only works if your hesitation is fully convincing","Combine with a shoulder fake for maximum effect"]},{"name":"Spin Move","yt":"spin move basketball dribble","desc":"Rotate your body away from the defender while keeping the ball protected.","steps":["Attack the defender and get them on your hip","Plant your inside foot and spin your body away \u2014 180 degrees","Keep the ball in your outside hand throughout the spin","As you complete the spin, pick up your dribble or continue","Finish with a layup or pull up depending on your position"]},{"name":"Step Back","yt":"step back dribble basketball Harden","desc":"Retreat from the defender to create shooting space. Impossible to stop with perfect execution.","steps":["Dribble toward the defender, making them commit to guarding you","Plant your lead foot and push back hard with two steps","Land with your feet in your natural shooting stance","Rise immediately \u2014 no extra gather or hesitation","The separation you create is your shooting window \u2014 use it fast"]},{"name":"Snatch Back","yt":"snatch back dribble basketball","desc":"Attack forward, then abruptly pull the ball back toward you to reset or change direction.","steps":["Dribble hard toward the defender at full speed","As they react to your attack, pull the ball back with a sharp dribble","Your momentum goes forward but the ball snaps back to you","Use this to reset to your stronger hand or change angles","Combine with a step back or another dribble move after snatching back"]},{"name":"Delay Cross","yt":"delay crossover dribble basketball","desc":"A crossover with a deliberate pause built in. The delay freezes the defender mid-reaction.","steps":["Dribble toward the defender with your right hand","Begin the crossover motion \u2014 but pause the ball for a half-beat","Hold the ball slightly longer before completing the cross to the left","The delay breaks the defender's timing \u2014 they can't react properly","Explode through immediately after the delayed cross lands"]},{"name":"Shifty Cross","yt":"shifty crossover dribble basketball","desc":"A low quick crossover with a body lean that shifts your weight before the ball moves.","steps":["Dribble at the defender in a low athletic stance","Shift your upper body hard to one side \u2014 sell the drive","As they react to your body, quickly cross the ball the opposite way","Keep the crossover extremely low \u2014 ankle level is best","Accelerate out of it immediately \u2014 this is a speed move"]},{"name":"Punch Drag","yt":"punch drag dribble basketball","desc":"A forward punch dribble that drags the defender forward, followed by a pull-back or direction change.","steps":["Dribble with your right hand and punch it forward firmly","This hard forward dribble gets the defender leaning forward","Before they reset, drag the ball back or cross over","The key: the punch must be committed enough that they follow it","Follow up immediately \u2014 this move only creates a brief window"]},{"name":"Pocket Dribble","yt":"pocket dribble basketball low handle","desc":"A low protected dribble in tight traffic that keeps the ball safe while you survey the court.","steps":["In traffic, lower your dribble to ankle height","Keep your body between the defender and the ball","Dribble tight and controlled \u2014 no high bounces that can be stolen","Use your non-dribbling arm as a shield without pushing off","Read the defense while in the pocket \u2014 then attack"]},{"name":"Skip Dribble","yt":"skip dribble basketball lateral","desc":"A quick lateral dribble that skips the ball to the side to change angles or set up a combo.","steps":["Dribble with your right hand and push the ball laterally to the right","The ball skips sideways while you stay in place","Pick up the ball with your right hand again on the other side","This repositions the angle of your attack without crossing hands","Best used to set up a crossover or between-the-legs that follows"]},{"name":"Cross-Jab","yt":"crossover jab step basketball","desc":"Execute a crossover and immediately jab in the new direction. Freezes the scrambling defender.","steps":["Perform a crossover from right to left hand","As the ball lands in your left hand, immediately jab your right foot right","The jab tests whether the defender over-rotated on the crossover","If they did, attack back to the right where they came from","If they did not, use the jab to set up another move or shoot"]},{"name":"Inverted Drag","yt":"inverted drag dribble basketball","desc":"Pull the ball backward and inward toward your body while changing direction. Creates unexpected angles.","steps":["Dribble to your right with your right hand","Instead of crossing over, drag the ball back and inward toward your body","This pulls the ball toward your center as you reposition","Step in the opposite direction as you complete the drag","Follow up with a drive or shot from the new angle"]}]},{"id":"finishing","title":"Finishing at the Rim","icon":"\ud83c\udfaf","tag":"t-fi","moves":[{"name":"Euro Step","yt":"euro step basketball tutorial","desc":"Two-step gather that sidesteps the defender. Nearly unblockable at speed.","steps":["Drive hard toward the defender in the paint","Take a long gather step with one foot to one side","Without dribbling, step your other foot to the opposite side","Your body bypasses the defender completely","Finish softly on the far side of the rim"]},{"name":"Pro Hop","yt":"pro hop basketball finish","desc":"A two-foot gather that loads your body to finish powerfully or draw fouls.","steps":["Dribble hard at the defender in the paint","Gather the ball and jump off one foot","Land on both feet simultaneously \u2014 this is the hop","Both feet landing together gives you power and balance","Explode upward from the two-foot landing to finish or draw contact"]},{"name":"Floater / Teardrop","yt":"floater teardrop basketball","desc":"A high-arching shot released before you reach the rim. Over shot blockers in the paint.","steps":["Dribble hard into the paint from either side","Take your 1-2 step gather before reaching the shot blocker","Release the ball high \u2014 one hand, high arc, soft touch","The ball should arc over the defender's outstretched hand","Aim for the top of the backboard square or just over the front of the rim"]},{"name":"Reverse Layup","yt":"reverse layup basketball","desc":"Use the rim as a shield by finishing on the far side. Almost impossible to block.","steps":["Attack the baseline side of the basket","Gather and drive past the near side of the rim","Continue around to the far side, using the rim as your shield","Extend your hand on the far side \u2014 soft touch off the backboard","Practice both wings: right side = left hand, left side = right hand"]},{"name":"Cradle Layup","yt":"cradle layup basketball","desc":"Swing the ball wide away from the defender before finishing. Creates distance from shot blockers.","steps":["Drive toward the rim with a defender pursuing","As you gather, swing the ball out and away from the defender","Your arm cradles the ball wide before bringing it back up","This arm sweep makes the ball difficult to reach and block","Finish with a soft touch on the near or far side of the glass"]},{"name":"Mikan Drill Hook","yt":"mikan drill basketball hook shot","desc":"Alternating hook shots from each block. Classic finishing drill for big men.","steps":["Stand on the right block under the basket","Hook the ball off the backboard with your right hand","Without catching, redirect to the left block","Hook with your left hand off the backboard","Go continuously \u2014 aim for 20 in a row without missing"]},{"name":"Up-and-Under","yt":"up and under basketball move","desc":"Fake the shot to get the defender airborne, then step through and finish on the other side.","steps":["Catch the ball in the post or on the drive and face the basket","Bring the ball up in a shooting motion \u2014 make the defender jump","While they are airborne, step through to the other side","Your body moves under the defender's arm while they are still in the air","Finish with a simple layup on the other side \u2014 high and soft"]},{"name":"Veer Finish","yt":"veer step finish basketball","desc":"Change the angle of your drive at the last second to avoid a shot blocker.","steps":["Attack the basket in a straight line toward the rim","At the last moment before the defender commits, veer your path sideways","Your feet redirect your body to a different side of the rim","Keep the ball protected as you veer","Finish from the new angle with whatever hand is closest to the glass"]},{"name":"Step-Through","yt":"step through basketball move post","desc":"Step past the defender's outstretched hand and finish on the other side. Works after a pump fake.","steps":["Catch the ball or gather your dribble near the basket","Pump fake \u2014 sell the shot completely","As the defender's arms come up, step one foot past them","Your lead foot is now on the other side of the defender","Extend through and finish with a gentle touch \u2014 your body is shielding the ball"]},{"name":"Rondo Fake","yt":"Rondo fake layup basketball finish","desc":"A sharp inside hand fake that redirects the defender before finishing with the outside hand.","steps":["Drive into the paint and gather the ball","Bring the ball up on the inside hand as if finishing on the near side","At the last moment, switch the ball to your outside hand","The inside fake gets the defender to commit to the near side","Finish with the outside hand on the far side \u2014 the defender cannot recover"]}]},{"id":"post","title":"Post Moves","icon":"\ud83d\udcaa","tag":"t-po","moves":[{"name":"Drop Step","yt":"drop step post move basketball","desc":"Catch on the block, read the defender's position, drop step baseline, and finish.","steps":["Catch the ball on the block with your back to the basket","Feel where the defender is with your back \u2014 which shoulder are they on?","If they are on your right, drop your right foot to the baseline","Swing that foot behind you and power toward the rim","Finish with a strong two-handed layup or short bank shot"]},{"name":"Hook Shot","yt":"hook shot basketball technique","desc":"A one-armed shot over the defender using the far hand. Nearly unblockable.","steps":["Catch the ball on the block and establish post position","Take one dribble to create space or go right from the catch","Swing your outside arm up in an arc \u2014 elbow leads, wrist follows","The ball rolls off your fingertips at the top of the arc","Aim for the top of the backboard square \u2014 let the glass do the work"]},{"name":"Turnaround Jumper","yt":"turnaround jumper basketball post","desc":"Spin toward the basket and shoot a mid-range jumper before the defender can recover.","steps":["Catch the ball on the block with your back to the basket","Take a jab step or fake to get the defender off balance","Spin toward the baseline or middle \u2014 whichever is open","As you complete the turn, square your feet and shoulders to the basket","Rise into your jump shot before the defender can close out"]},{"name":"Dream Shake","yt":"dream shake Hakeem Olajuwon basketball","desc":"Hakeem Olajuwon's signature. Multiple fakes and pivots to completely disorient the defender.","steps":["Catch the ball on the block and establish strong post position","Make a move \u2014 fake baseline with a jab step","As the defender reacts, bring the ball back and fake the other direction","Continue with another pivot or fake \u2014 read their movement","When they are completely out of position, make your finishing move"]},{"name":"Fadeaway","yt":"fadeaway jumper basketball Dirk Nowitzki","desc":"Lean away from the defender while shooting. Creates separation that makes the shot unguardable.","steps":["Catch the ball in the mid-post or high post","Take a dribble to get the defender on your hip","As you rise to shoot, push your body backward \u2014 away from the defender","Your feet land behind where you took off","Keep shooting mechanics intact \u2014 the lean is in the lower body, not your arms"]},{"name":"Shimmy Shake","yt":"shimmy shake post move basketball","desc":"Upper body fake with a shoulder shimmy that gets the defender off balance.","steps":["Catch the ball on the block facing the defender","Shimmy your shoulders side to side \u2014 one direction, then the other","Watch the defender's feet \u2014 when they shift, attack the opposite side","The shimmy mimics the shoulder movement of a drive","Combine with a jab step for a double-threat fake before attacking"]},{"name":"Sikma Move","yt":"Sikma move basketball pivot turnaround","desc":"Catch with your back to the basket, pivot, and shoot a turnaround jumper from the elbow.","steps":["Catch the ball in the high post with your back to the basket","As you catch, immediately begin your pivot \u2014 spin toward the key","Your pivot takes you from back-to-basket to facing the rim in one motion","As you complete the pivot, square up and rise into your jumper","The speed of the pivot is what makes this move \u2014 do it in one fluid motion"]}]},{"id":"kyrie","title":"Kyrie Irving Moves","icon":"\ud83d\udc0d","tag":"t-pl","moves":[{"name":"In-and-Out Crossover","yt":"Kyrie Irving in and out crossover","desc":"Kyrie's signature: a deceptive in-and-out that snaps the defender's ankles before a deadly crossover.","steps":["Dribble toward the defender with your right hand","Fake the crossover with the in-and-out \u2014 snap it back right","Read: do their feet move? If yes, immediately chain the crossover","Cross the ball left as they recover from the fake","Explode left before they can set their feet \u2014 the timing is everything"]},{"name":"Spin-Cycle Layup","yt":"Kyrie Irving spin layup","desc":"A full 360-degree spin in the air or at the rim before finishing. Kyrie's most highlight-worthy move.","steps":["Drive hard to the basket from either wing","As you leave the ground, begin rotating your body mid-air","Keep the ball protected close to your body throughout the spin","Complete the rotation before releasing \u2014 the ball should come off your fingertips at the end","Practice the footwork first on the ground before adding the jump"]},{"name":"Hesi-Pullup","yt":"Kyrie Irving hesitation pull up jumper","desc":"A hesitation that stops defenders in their tracks, followed by a silky pull-up jumper.","steps":["Dribble toward the defender at pace \u2014 make them respect the drive","Abruptly stop \u2014 stand straight up, kill your speed completely","Watch their feet: if they stop, attack. If they stay moving, pull up","Rise into the mid-range or three-point pull-up immediately","Kyrie releases the ball at the same spot every time \u2014 find your spot"]},{"name":"Snatch-Back (Between the Legs)","yt":"Kyrie Irving snatch back between legs","desc":"Snatch the ball back and immediately go between the legs to reset direction. Kyrie's tightest combo.","steps":["Attack hard in one direction \u2014 make the defender fully commit","Snatch the ball back sharply toward your body","Immediately push the ball between your legs to the other hand","The direction change is now complete \u2014 attack the new lane","This works because the snatch stops them, the BTL redirects you"]},{"name":"Shifty Triple Threat","yt":"Kyrie Irving triple threat jab","desc":"Multiple shoulder shimmies and jabs in triple threat to completely freeze the defender before attacking.","steps":["Catch the ball and go into triple threat \u2014 hold it, be patient","Shimmy one shoulder as if driving that direction \u2014 subtle, not exaggerated","Follow with a jab step the other direction \u2014 sell the drive","Read the defender: what do they believe? Attack what they are not defending","Kyrie does this all in under 2 seconds \u2014 the key is that each fake is believable"]},{"name":"Behind-the-Back Wrap Finish","yt":"Kyrie Irving behind back layup finish","desc":"Wrap the ball behind your back while driving and finish on the other side of the rim.","steps":["Drive hard to the basket from the left wing","As you approach the rim with your left hand, swing the ball behind your back","The ball travels from your left hand behind your waist to your right hand","Catch and finish on the right side \u2014 the defender had no idea it was coming","This move works in traffic when the direct layup line is cut off"]},{"name":"The Smitty (Fake Spin)","yt":"Kyrie Irving fake spin move","desc":"Begin the spin move, but abort halfway and attack the other direction. Named after his trainer.","steps":["Drive toward the defender and begin your spin \u2014 rotate into them","The defender sees the spin and starts rotating their body to follow","Abort the spin halfway \u2014 reverse your rotation back","As the defender is mid-rotation, attack in your original direction","The half-spin creates a window to the basket that was not there before"]},{"name":"Double Clutch Layup","yt":"Kyrie Irving double clutch layup","desc":"Pump fake in the air while driving, let the defender fly by, then finish softly.","steps":["Drive to the basket and leave your feet as if finishing","As you go up, perform a pump fake in the air \u2014 bring the ball down quickly","The shot blocker has already committed to the block and flies past you","Re-gather the ball and release a soft layup \u2014 take your time","Only works when you are confident you can absorb contact and control the ball"]},{"name":"Veer-Step Finish","yt":"Kyrie Irving veer step finish layup","desc":"Change the angle of your drive at the last second to avoid a shot blocker. Kyrie's variation.","steps":["Attack the basket in what appears to be a straight line","At the last moment, veer your path sideways without stopping your momentum","Your body shifts around the defender while the ball stays protected","The defender was positioned for your original angle \u2014 you have created a new one","Finish from the new angle with a soft touch on the far side of the glass"]},{"name":"One-Handed Pocket Pass","yt":"Kyrie Irving pocket pass basketball","desc":"A disguised one-handed pass thrown from a low pocket position to hit a cutter in stride.","steps":["Drive into the paint with your dribble alive or picked up","Hold the ball in a pocket pass position \u2014 low, away from the defender","Find the cutter in the lane or the corner out of the corner of your eye","Flick the ball with one hand \u2014 no wind-up, no telegraphing","The pass must arrive in the cutter's shooting pocket at exactly the right time"]}]},{"id":"ai","title":"Allen Iverson Moves","icon":"\ud83d\udc0d","tag":"t-pl","moves":[{"name":"The Killer Crossover","yt":"Allen Iverson killer crossover basketball","desc":"The most famous crossover in basketball history. A full-speed attack, hard low crossover, and explosion past.","steps":["Dribble at the defender at absolute full speed \u2014 do not slow down","Make them believe you are going one direction \u2014 lean your whole body","When they commit, throw a hard, low crossover \u2014 cross just above the floor","Push off the crossover foot and explode into the new lane immediately","The key is speed \u2014 the killer crossover does not work at half speed"]},{"name":"Hesitation Cross","yt":"Allen Iverson hesitation crossover","desc":"Speed up, hesitate to freeze the defender, then chain a hard crossover. AI's bread and butter.","steps":["Attack at full speed \u2014 make the defender pedal backward","Abruptly slow down and stand up \u2014 full hesitation stop","Wait for their feet to stop moving \u2014 this is critical","The moment they freeze, throw the hard crossover in one motion","Drive past them before they can react \u2014 they are still frozen from the hesi"]},{"name":"Stutter-Step Drive","yt":"Allen Iverson stutter step drive","desc":"A rapid series of short steps that freezes the defender before a straight drive to the basket.","steps":["Dribble toward the defender at medium speed","As you approach them, break into rapid stutter steps \u2014 small, quick steps","Each step looks like you might change direction \u2014 the defender cannot decide","When you see the lane, push off and attack straight ahead","The stutter works because it disrupts the defender's rhythm \u2014 they cannot stay with it"]},{"name":"Baseline Reverse Layup","yt":"Allen Iverson baseline reverse layup","desc":"Attack the baseline, use the rim as protection, and finish on the far side.","steps":["Attack hard toward the baseline off a dribble","Take your last dribble before the block and gather","Continue past the backboard to the other side of the rim","Extend your weak hand up \u2014 soft touch off the glass","AI would add a body contortion mid-air to avoid the shot blocker"]},{"name":"Behind-the-Back Step Back","yt":"Allen Iverson behind back step back","desc":"Behind the back to change direction, immediately followed by a step back for the jumper.","steps":["Drive hard to your left \u2014 make the defender fully commit to stopping the drive","Swing the ball behind your back to your right hand as you drive","As the defender adjusts to the new direction, immediately step back hard","Land in your shooting stance \u2014 the step back creates huge space","Rise into the jumper \u2014 the defender went left while you went right and back"]},{"name":"The Push Cross","yt":"Allen Iverson push crossover","desc":"A hard push crossover where the body sells the move before the ball moves.","steps":["Walk slowly toward the defender \u2014 make them comfortable","Suddenly push hard off one foot as if driving that direction","As their weight shifts to cut off the drive, throw the hard crossover","Your body pushed one way while the ball crosses the other \u2014 they cannot follow","Attack immediately \u2014 this works because your body sold the move before the ball did"]},{"name":"The Iverson Cut","yt":"Iverson cut basketball off ball screen","desc":"Running your defender through multiple screens to get free for the catch. One of the most efficient offensive actions.","steps":["Use multiple off-ball screens set by teammates","Run your defender through each screen at full speed \u2014 make them chase you","Read after each screen: are you open? If yes, call for the ball immediately","If still covered, continue through the next screen \u2014 be patient","When you receive the pass off the cut, shoot or attack in one motion \u2014 no extra dribbles"]},{"name":"Float-Dribble","yt":"Allen Iverson float dribble change pace","desc":"A floating, controlled change-of-pace dribble where the ball stays low as speed changes.","steps":["Dribble toward the defender at full speed \u2014 ball stays low throughout","Float your speed down \u2014 not a complete stop, a gradual 50% slowdown","The ball stays at the same low level \u2014 it does not rise with your body","When the defender adjusts to your new pace, re-accelerate instantly","The float works because the ball never bounces higher \u2014 the defender cannot time a steal"]},{"name":"Through-the-Legs Step Back","yt":"Allen Iverson through legs step back","desc":"Between the legs to change direction, then step back into a mid-range jumper.","steps":["Drive hard to your right \u2014 force the defender to commit to cutting off the drive","Push the ball between your legs to your left hand as you drive","The ball change stops your forward momentum \u2014 you now have the ball going left","Before the defender recovers, immediately step back hard with two feet","Rise into the mid-range jumper from the space the step back created"]},{"name":"Hard Lean Jab","yt":"Allen Iverson hard lean jab step","desc":"An exaggerated jab step with a full upper body lean that tricks the defender before attacking.","steps":["Stand in triple threat \u2014 patient, reading the defender","Throw a hard jab step with your right foot toward the defender","Lean your entire upper body in the direction of the jab \u2014 full commitment","Watch their reaction: do they lean back? Do their feet move?","If they react, immediately attack the other direction \u2014 their weight is wrong"]}]},{"id":"curry","title":"Stephen Curry Moves","icon":"\ud83c\udf43","tag":"t-pl","moves":[{"name":"Behind-the-Back Shot Setup","yt":"Stephen Curry behind back dribble shot create","desc":"Use a behind-the-back dribble to reposition and create space for the pull-up or step-back.","steps":["Dribble left \u2014 force the defender to your left","Swing the ball behind your back to your right hand","As the defender adjusts, immediately step back or pull up from the right side","The BTB resets your shooting pocket to a more comfortable angle","Curry does this to avoid dribbling into the defender's body when creating from the wing"]},{"name":"Relocation Dribble","yt":"Stephen Curry relocation dribble shooting","desc":"Catch the ball in a non-shooting position, use 1-2 quick dribbles to relocate, and shoot in rhythm.","steps":["Catch the ball slightly off-balance or in a non-shooting pocket","Take 1-2 dribbles to relocate your feet to your shooting spot","Your feet should arrive in your natural shooting stance on the last dribble","Rise into your shot immediately \u2014 no pause between the last dribble and the shot","Curry's quick release means this takes under 0.8 seconds from catch to release"]},{"name":"Side-Step Three","yt":"Stephen Curry side step three pointer","desc":"Attack the defender and sidestep left or right to create separation for the three-pointer.","steps":["Dribble toward the defender \u2014 make them commit to your drive","As they react to the drive, take a quick sidestep in either direction","Your feet land in your shooting stance on the sidestep","Rise into the three-pointer from the separation created","Curry practices this from every angle \u2014 left, right, and straight back"]},{"name":"High-Arcing Floater","yt":"Stephen Curry floater high arc","desc":"A floater with an exceptionally high arc that comes straight down through the basket.","steps":["Drive into the paint from either side","Take your 1-2 step gather early \u2014 before reaching the shot blocker","Release the ball with a very high arc \u2014 almost straight up","The extreme arc means the ball comes almost straight down \u2014 impossible to block","Curry uses this because it nullifies even the longest defenders"]},{"name":"Split the Screen","yt":"Stephen Curry split screen dribble","desc":"Come off a ball screen and split between the screener and the defender instead of going to either side.","steps":["Ball screen is set on your primary defender","Instead of going left or right off the screen, attack the gap between screener and defender","Thread your body and the ball through the tiny space \u2014 it requires perfect footwork","This catches both the screener's defender and the primary defender completely off guard","Finish at the rim or pull up in the gap before help arrives"]},{"name":"Scoop Layup","yt":"Stephen Curry scoop layup","desc":"A soft scooping layup that uses touch rather than power to get the ball over defenders.","steps":["Drive into the paint and gather your dribble","As the shot blocker rises, scoop the ball underhand with a high arc","Your hand goes under the ball \u2014 palm up \u2014 and flicks it upward","The ball arcs over the defender's outstretched arm","Aim for the near side of the basket or the bottom of the backboard \u2014 high and soft"]},{"name":"In-and-Out Step Back","yt":"Stephen Curry in and out step back three","desc":"Use the in-and-out to freeze the defender, then immediately step back for the three-pointer.","steps":["Dribble toward the defender with your right hand","Execute the in-and-out \u2014 fake the crossover, snap it back right","The defender shifts on the in-and-out fake \u2014 their weight is wrong","Immediately step back hard with two steps before they recover","Rise into the three-pointer \u2014 the defender is still shifting from the fake"]},{"name":"Eyes Up Shooting Fake","yt":"Stephen Curry eyes up pump fake","desc":"A pump fake where the eyes go up first before the ball \u2014 making it the most convincing fake in basketball.","steps":["Stand at the three-point line in your shooting pocket","Lift your eyes to the rim as if you are about to shoot \u2014 full eye movement","Follow the eye movement with the ball rising in your shooting pocket","Stop the ball before your shooting motion completes","The defender who saw your eyes go up has already left their feet \u2014 now drive"]},{"name":"Double Behind-the-Back","yt":"Stephen Curry double behind the back dribble","desc":"Two consecutive behind-the-back dribbles to completely reposition and confuse the defender.","steps":["Dribble left \u2014 swing the ball behind your back to your right hand","Immediately swing the ball behind your back again \u2014 back to your left hand","Your position has now shifted significantly in two quick moves","The defender has been repositioned twice in under a second","Attack the open lane that appears after the double repositioning"]},{"name":"One-Motion Dip Release","yt":"Stephen Curry dip release shooting motion","desc":"The legendary Curry release: ball dips below the waist on the catch before firing in one seamless motion.","steps":["Catch the pass \u2014 let the ball dip to hip level in one smooth motion","The dip builds momentum upward and puts the ball in your shooting pocket","From the dip, rise and release in one unbroken motion \u2014 no stop, no gather","Your legs drive up as the ball rises \u2014 it is all one connected movement","Practice this slowly until the dip feels natural \u2014 it must be automatic at game speed"]}]}];
+const COMBOS=[{"name":"Between the Legs + Crossover","parts":["Between the Legs","Crossover"],"diff":"intermediate","desc":"Classic two-move combination. BTL resets the angle, crossover exploits the over-correction.","steps":["Dribble toward the defender and go between the legs to change hands","Feel the defender shift to the new side","Immediately cross the ball back to your original hand","The double direction change leaves the defender flat-footed","Accelerate into the open lane after the second move"]},{"name":"Hesi + In-and-Out","parts":["Hesitation","In-and-Out"],"diff":"intermediate","desc":"Two pace-change moves back to back. Hesitation stops the defender, in-and-out makes them guess wrong.","steps":["Dribble toward the defender and hesitate \u2014 slow down, stand up","When they stop chasing and set their feet, attack with the in-and-out","Right hand fakes the crossover, then snaps the ball back right","The defender who froze for the hesi is now leaning the wrong way","Explode past them on the same side you attacked from"]},{"name":"Crossover + Behind the Back","parts":["Crossover","Behind the Back"],"diff":"advanced","desc":"Attack with the crossover then chain a behind-the-back to change direction again.","steps":["Cross the ball from right to left \u2014 drive hard off the crossover","As the defender adjusts, immediately go behind the back","Swing the ball from your left hand around your back to your right","This second direction change catches the defender mid-adjustment","Attack the right side that opens up after the double direction change"]},{"name":"In-and-Out + Between the Legs","parts":["In-and-Out","Between the Legs"],"diff":"intermediate","desc":"Fake the crossover to hold the defender, then BTL to actually change hands.","steps":["Execute the in-and-out \u2014 right hand fakes left, snaps back right","The defender holds position expecting you to stay right","Before they reset, push the ball between your legs to your left","The BTL actually changes your direction after the fake","Attack left while the defender recovers from the in-and-out fake"]},{"name":"Jab Step + Step Back","parts":["Jab Step","Step Back"],"diff":"intermediate","desc":"Jab at the defender to make them react forward, then step back into an open jumper.","steps":["Stand in triple threat and throw a hard jab step toward the defender","If they lunge or step toward you to cut off the drive, do not attack","Immediately pull back with a hard step-back","The jab drew them in; the step-back creates your shooting space","Rise into your jump shot before they can close out"]},{"name":"Double Crossover","parts":["Crossover","Crossover"],"diff":"beginner","desc":"Two crossovers in quick succession. The second cross catches defenders who recovered from the first.","steps":["Cross the ball from your right hand to your left","Do not attack off the first cross \u2014 immediately cross back to your right","First cross gets them leaning left; second cross exploits that lean","Keep both crossovers low and quick \u2014 pace is what makes this work","Explode forward off the second crossover when the lane opens"]},{"name":"Behind the Back + Spin Move","parts":["Behind the Back","Spin Move"],"diff":"advanced","desc":"Go behind the back to change sides, then spin to shed the recovering defender.","steps":["Drive to your left and swing the ball behind your back to your right hand","As you drive right, the defender adjusts to stay in front","Plant your right foot and spin \u2014 rotate 180 degrees away from them","The spin takes you back to the left where the path is now open","Complete the spin and attack the basket before they can recover"]},{"name":"Hesi + Between the Legs + Step Back","parts":["Hesitation","Between the Legs","Step Back"],"diff":"advanced","desc":"A three-move combo that completely breaks a defender's timing.","steps":["Hesitate \u2014 slow down, get the defender to freeze","Immediately go between the legs to change hands and directions","The BTL gets the defender scrambling in the new direction","As they lunge to catch up, pull back with a hard step-back","Rise into the jump shot from the space the step-back created"]},{"name":"Crossover + Euro Step","parts":["Crossover","Euro Step"],"diff":"advanced","desc":"Crossover to beat the perimeter defender, Euro step to beat the help defender at the rim.","steps":["Use the crossover to get past your primary defender","Attack the paint at full speed with your new hand","As the help defender steps up, initiate the Euro step","Plant one foot to one side, step your other foot to the opposite side","Finish at the rim on the far side from where the help defender was standing"]},{"name":"Behind the Back + Floater","parts":["Behind the Back","Floater / Teardrop"],"diff":"advanced","desc":"Get into the paint with the BTB, then float it over the shot blocker.","steps":["Attack the baseline and swing the ball behind your back into the paint","You are now driving into the lane with a shot blocker challenging","Do not try to finish all the way at the rim \u2014 release early","Use a 1-2 step gather and release the floater before reaching the block","The floater arcs over the shot blocker who had no time to time the jump"]},{"name":"Fake Spin + Step Back","parts":["Spin Move (Fake)","Step Back"],"diff":"advanced","desc":"Begin the spin to get the defender rotating, then abort and step back instead.","steps":["Drive toward the defender and begin your spin \u2014 rotate into them","The defender sees the spin and starts rotating their body to follow","Abort the spin halfway through \u2014 reverse your rotation","As the defender is mid-rotation, push back into a step-back","Rise into the jump shot while they are still completing their rotation"]},{"name":"Between the Legs + Snatch Back","parts":["Between the Legs","Snatch Back"],"diff":"advanced","desc":"Go between the legs to attack, then snatch the ball back when the defender overcommits.","steps":["Push the ball between your legs to change hands and attack a direction","Drive hard in that new direction \u2014 make the defender fully commit","As they lunge to cut off the lane, snatch the ball back sharply","The snatch pulls the ball back toward you while your momentum stops","Reset and attack a different direction or pull up for the mid-range jumper"]},{"name":"Pump Fake + Side-Step Jumper","parts":["Pump Fake","Side-Step Jumper"],"diff":"intermediate","desc":"Get the defender airborne with the pump fake, then sidestep to create space and shoot.","steps":["Stand at the mid-range or three-point line in your shooting pocket","Load the pump fake \u2014 sell it with your eyes and a slight knee bend","When the defender leaves their feet, take a quick sidestep left or right","You have created horizontal space in addition to them being airborne","Rise into your jump shot \u2014 they cannot contest while airborne and off-balance"]},{"name":"Drop Step + Up-and-Under","parts":["Drop Step","Up-and-Under"],"diff":"advanced","desc":"Drop step to commit the defender, then up-and-under when they overreact.","steps":["Catch on the block and drop step to the baseline \u2014 drive hard toward the rim","As the defender scrambles to stop the drop step, bring the ball up in a shooting motion","They will reach or jump to contest \u2014 use that as your signal","While they are airborne, step through to the other side with your free foot","Finish on the opposite side \u2014 the path is now clear"]},{"name":"Delay Cross + Between the Legs","parts":["Delay Cross","Between the Legs"],"diff":"advanced","desc":"Delayed crossover breaks timing, then BTL changes direction again before they recover.","steps":["Execute the delay cross \u2014 crossover with a deliberate pause built in","The defender reaction is delayed \u2014 they are mid-shift","Before they fully commit to the new direction, go between the legs","The BTL changes direction again while the defender is still adjusting","Two timing disruptions back-to-back leaves the defender completely lost"]},{"name":"Punch Drag + Step Back","parts":["Punch Drag","Step Back"],"diff":"advanced","desc":"The punch drags the defender forward, then the step back exploits the space they vacated.","steps":["Execute the punch \u2014 one hard forward dribble that gets the defender leaning in","Feel them lunge or lean toward you to cut off the drive","Before they recover, immediately step back hard with two feet","The defender leaned in \u2014 your step-back creates a huge gap","Rise into your jump shot \u2014 they cannot close out in time"]},{"name":"In-and-Out + Delay Cross","parts":["In-and-Out","Delay Cross"],"diff":"advanced","desc":"In-and-out holds the defender; delayed cross moves them at the wrong time.","steps":["Execute the in-and-out \u2014 fake the cross, snap it back, keep moving right","The defender stays in place because the in-and-out gave them nothing real","Now perform the delay cross \u2014 begin the crossover but pause mid-move","The pause further confuses the defender who never got to set their feet","Complete the delayed cross \u2014 the defender has no idea what is happening"]},{"name":"Cross-Jab + Step Back","parts":["Cross-Jab","Step Back"],"diff":"advanced","desc":"Cross over, jab in the new direction, then step back when they bite on the jab.","steps":["Execute the crossover \u2014 right to left","Immediately jab your right foot toward the right \u2014 as if attacking back that way","Watch the defender's feet: if they shift right to cut off the jab, perfect","Push back with a hard step-back before they can readjust","The step-back gives you the open jumper \u2014 the jab set it all up"]},{"name":"Pocket Dribble + Hesi + Drive","parts":["Pocket Dribble","Hesitation","Drive"],"diff":"intermediate","desc":"Use the pocket dribble to survey, hesitate to freeze the closing defender, then attack.","steps":["Enter the paint or mid-range with a low pocket dribble","Keep the ball protected at ankle height while reading the defense","When a defender closes out hard toward you, go into the hesitation","Stand up, look away, slow your dribble \u2014 freeze their feet","The moment their momentum stops, attack the open lane at full speed"]},{"name":"Skip Dribble + Crossover","parts":["Skip Dribble","Crossover"],"diff":"intermediate","desc":"Skip dribble to reposition, then immediately cross to change direction and attack.","steps":["Execute the skip dribble \u2014 push the ball sideways to change your angle","The defender shifts laterally to stay in front of the skip","Immediately chain the crossover \u2014 cross the ball back the other direction","The skip moved the defender; the crossover exploits that shift","Accelerate into the lane that opened up behind the defender's late adjustment"]}];
+
+
+// ===== WEEK ROTATION =====
+function getWeekNum(){const d=new Date();return Math.ceil((((d-new Date(d.getFullYear(),0,1))/86400000)+((new Date(d.getFullYear(),0,1)).getDay()+1))/7);}
+const weekNum=getWeekNum();
+const dw=new Date().getDay();
+const focus=FOCUSES[dw%FOCUSES.length];
+let activeCat=focus.cat;
+let completed=JSON.parse(localStorage.getItem('ciq_done')||'[]');
+let timers=JSON.parse(localStorage.getItem('ciq_timers')||'{}');
+let compScores=JSON.parse(localStorage.getItem('ciq_comp')||'{}');
+let modalType=null,modalDrillIdx=null,modalDrillCat=null,modalData=null;
+let movesFilter='ALL';
+let activePos=Object.keys(POSITIONS)[0];
+let techFilter='ALL';
+let timerInterval=null,timerSecs=0,timerRunning=false,timerPhase='idle'; // idle/p1/p2/done
+let p1name='Player 1',p2name='Player 2',p1time=null,p2time=null;
+
+// ===== PAGE NAV =====
+function switchPage(page,btn){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.ptab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('pg-'+page).classList.add('active');
+  btn.classList.add('active');
+  if(page==='moves')initMovesPage();
+  if(page==='combos')renderCombosPage();
+  if(page==='positions')initPosPage();
+  if(page==='tech')initTechPage();
+  if(page==='publish')initPublishPage();
+}
+
+// ===== TRAINING PAGE =====
+function initTraining(){
+  const days=['SUN','MON','TUE','WED','THU','FRI','SAT'];
+  document.getElementById('nbadge').textContent=days[dw]+' — WEEK '+weekNum;
+  const wdays=['M','T','W','T','F','S','S'];
+  const ti=(dw+6)%7;
+  document.getElementById('streakRow').innerHTML=wdays.map((d,i)=>`<div class="sd ${i<ti?'ok':''} ${i===ti?'now':''}"><span class="sdl">${d}</span><div class="sdd"></div></div>`).join('');
+  document.getElementById('focusCard').innerHTML=`
+    <div class="fhdr"><div class="ficon">${focus.icon}</div><div class="fhdr-t"><h2>// Focus of the Day</h2><h3>${focus.name}</h3></div></div>
+    <p class="fdesc">${focus.desc}</p>
+    <div class="fstats">
+      <div><span class="sv">${focus.sets}</span><br><span class="sl">Sets</span></div>
+      <div><span class="sv">${focus.reps}</span><br><span class="sl">Work</span></div>
+      <div><span class="sv">${(DRILLS[focus.cat]||[]).length}</span><br><span class="sl">Drills</span></div>
+    </div>`;
+  renderTabs();renderDrills();updateProgress();
+}
+function renderTabs(){
+  document.getElementById('tabs').innerHTML=Object.keys(DRILLS).map(c=>`<button class="tab ${c===activeCat?'active':''}" onclick="switchCat('${c}')">${c}</button>`).join('');
+}
+function renderDrills(){
+  const dr=DRILLS[activeCat]||[];
+  // Weekly rotation: shift drill order by week
+  const offset=weekNum%dr.length;
+  const rotated=[...dr.slice(offset),...dr.slice(0,offset)];
+  document.getElementById('drillsGrid').innerHTML=rotated.map((d,i)=>{
+    const ri=dr.indexOf(d);
+    const id=activeCat+'-'+ri;
+    const isDone=completed.includes(id);
+    const avg=timers[id]?Math.round(timers[id].reduce((a,b)=>a+b,0)/timers[id].length):d.avg;
+    const avgStr=fmtSec(avg);
+    return `<div class="dcard ${isDone?'done':''}" onclick="openDrill('${activeCat}',${ri})">
+      <span class="dbadge db-${d.diff[0]}">${d.diff}</span>
+      <div class="dname">${d.name}</div>
+      <p class="ddesc">${d.desc}</p>
+      <div class="dmeta"><span class="dmi">⏱ ${d.time}</span><span class="dmi avg">avg ${avgStr}</span></div>
+    </div>`;
+  }).join('');
+}
+function switchCat(c){activeCat=c;renderTabs();renderDrills();}
+function updateProgress(){
+  const dr=DRILLS[focus.cat]||[];
+  const done=dr.filter((_,i)=>completed.includes(focus.cat+'-'+i)).length;
+  document.getElementById('progCt').textContent=done+' / '+dr.length+' drills';
+  document.getElementById('progFill').style.width=(dr.length>0?(done/dr.length*100):0)+'%';
+}
+function fmtSec(s){const m=Math.floor(s/60),r=s%60;return m>0?(r>0?m+'m '+r+'s':m+'m'):r+'s';}
+
+// ===== POSITIONS PAGE =====
+function initPosPage(){renderPosCards();renderPosDrills();}
+function renderPosCards(){
+  document.getElementById('posCards').innerHTML=Object.entries(POSITIONS).map(([k,v])=>`
+    <div class="pcard ${k===activePos?'active':''}" onclick="selectPos('${k}')">
+      <div class="picon">${v.icon}</div>
+      <div class="pname">${k}</div>
+      <div class="prole">${v.role}</div>
+    </div>`).join('');
+}
+function selectPos(p){activePos=p;renderPosCards();renderPosDrills();}
+function renderPosDrills(){
+  const pos=POSITIONS[activePos];
+  document.getElementById('posInfo').innerHTML=`<h3>${pos.name} — ${pos.icon}</h3><p>${pos.desc}</p>`;
+  document.getElementById('posDrills').innerHTML=pos.drills.map((d,i)=>{
+    const id='POS-'+activePos+'-'+i;
+    const isDone=completed.includes(id);
+    const avg=timers[id]?Math.round(timers[id].reduce((a,b)=>a+b,0)/timers[id].length):d.avg;
+    return `<div class="dcard ${isDone?'done':''}" onclick="openPosDrill('${activePos}',${i})">
+      <span class="dbadge db-${d.diff[0]}">${d.diff}</span>
+      <div class="dname">${d.name}</div>
+      <p class="ddesc">${d.desc}</p>
+      <div class="dmeta"><span class="dmi">⏱ ${d.time}</span><span class="dmi avg">avg ${fmtSec(avg)}</span></div>
+    </div>`;
+  }).join('');
+}
+
+// ===== TECH PAGE =====
+function initTechPage(){renderTechFilter();renderTech();}
+function renderTechFilter(){
+  const cats=['ALL',...TECH_SECTIONS.map(s=>s.title)];
+  document.getElementById('techFilter').innerHTML=cats.map(c=>`<button class="tab ${techFilter===c?'active':''}" onclick="setTechFilter('${c}',this)">${c}</button>`).join('');
+}
+function setTechFilter(f,btn){techFilter=f;document.querySelectorAll('#techFilter .tab').forEach(t=>t.classList.remove('active'));btn.classList.add('active');renderTech();}
+function renderTech(){
+  let html='';
+  for(const sec of TECH_SECTIONS){
+    if(techFilter!=='ALL'&&techFilter!==sec.title)continue;
+    html+=`<div class="msec"><div class="mstitle">${sec.icon} ${sec.title} <span class="mscnt">${sec.items.length} techniques</span></div><div class="msdiv"></div>
+    <div class="tech-grid">${sec.items.map((item,i)=>`
+      <div class="tcard" onclick="openTech('${sec.title}',${TECH_SECTIONS.indexOf(sec)},${i})">
+        <div class="tcat">${item.cat}</div>
+        <div class="tname">${item.name}</div>
+        <div class="tdesc">${item.desc}</div>
+      </div>`).join('')}</div></div>`;
+  }
+  document.getElementById('techContent').innerHTML=html||'<div class="empty"><p>// No techniques found</p></div>';
+}
+
+// ===== MOVES PAGE =====
+function initMovesPage(){movesFilter='ALL';renderMovesFilterTabs();renderMovesPage();}
+function renderMovesFilterTabs(){
+  const opts=['ALL',...MOVE_SECTIONS.map(s=>s.title)];
+  document.getElementById('movesFilterTabs').innerHTML=opts.map(f=>`<button class="tab ${movesFilter===f?'active':''}" onclick="setMovesFilter('${f}',this)">${f}</button>`).join('');
+}
+function setMovesFilter(f,btn){movesFilter=f;document.querySelectorAll('#movesFilterTabs .tab').forEach(t=>t.classList.remove('active'));btn.classList.add('active');renderMovesPage();}
+function renderMovesPage(){
+  const q=(document.getElementById('movesSearch')?.value||'').toLowerCase();
+  let html='';
+  for(const sec of MOVE_SECTIONS){
+    if(movesFilter!=='ALL'&&movesFilter!==sec.title)continue;
+    let moves=sec.moves;
+    if(q)moves=moves.filter(m=>m.name.toLowerCase().includes(q)||m.desc.toLowerCase().includes(q));
+    if(!moves.length)continue;
+    html+=`<div class="msec"><div class="mstitle">${sec.icon} ${sec.title} <span class="mscnt">${moves.length}</span></div><div class="msdiv"></div>
+    <div class="mgrid">${moves.map(m=>{const ri=sec.moves.indexOf(m);return `<div class="mcard" onclick="openMove('${sec.id}',${ri})"><div class="mname">${m.name}</div><div class="mdesc">${m.desc.substring(0,70)}...</div><div class="mtags"><span class="mtag ${sec.tag}">${sec.title}</span></div></div>`;}).join('')}</div></div>`;
+  }
+  document.getElementById('movesContent').innerHTML=html||'<div class="empty"><p>// No moves found</p></div>';
+}
+
+// ===== COMBOS PAGE =====
+function renderCombosPage(){
+  const q=(document.getElementById('combosSearch')?.value||'').toLowerCase();
+  let combos=COMBOS;
+  if(q)combos=combos.filter(c=>c.name.toLowerCase().includes(q)||c.parts.some(p=>p.toLowerCase().includes(q)));
+  document.getElementById('combosContent').innerHTML=combos.length?`<div class="mgrid">${combos.map(c=>`
+    <div class="mcard" onclick="openCombo(${COMBOS.indexOf(c)})">
+      <div class="mname">${c.name}</div>
+      <div class="cchain">${c.parts.map((p,pi)=>`<span class="cpart">${p}</span>${pi<c.parts.length-1?'<span class="carr">→</span>':''}`).join('')}</div>
+      <div class="mdesc">${c.desc.substring(0,70)}...</div>
+      <div class="mtags"><span class="mtag t-co">COMBO</span><span class="mtag db-${c.diff[0]}">${c.diff}</span></div>
+    </div>`).join('')}</div>`:'<div class="empty"><p>// No combos found</p></div>';
+}
+
+// ===== PUBLISH PAGE =====
+function initPublishPage(){
+  document.getElementById('publishContent').innerHTML=`
+    <div class="pub-box">
+      <h3>🌐 PUBLISH YOUR SITE FREE</h3>
+      <p>To share Court IQ with teammates so anyone can open it on their phone, follow these steps. It takes about 5 minutes and is completely free using GitHub Pages.</p>
+      <div class="pub-step"><div class="ps-n">1</div><div class="ps-t">Go to <code>github.com</code> and create a free account if you don't have one.</div></div>
+      <div class="pub-step"><div class="ps-n">2</div><div class="ps-t">Click <code>New Repository</code> → name it <code>courtiq</code> → set it to <strong>Public</strong> → click Create.</div></div>
+      <div class="pub-step"><div class="ps-n">3</div><div class="ps-t">Click <code>uploading an existing file</code> → drag and drop the <code>basketball-trainer.html</code> file → rename it to <code>index.html</code> before uploading.</div></div>
+      <div class="pub-step"><div class="ps-n">4</div><div class="ps-t">Go to <code>Settings → Pages</code> → set Source to <code>main branch</code> → click Save.</div></div>
+      <div class="pub-step"><div class="ps-n">5</div><div class="ps-t">Your site is live at: <code>https://YOURUSERNAME.github.io/courtiq</code> — share this link with anyone!</div></div>
+    </div>
+    <div class="pub-box" style="border-color:#2a4a1a;background:#0a1505;">
+      <h3 style="color:#4ade80">⚡ EVEN FASTER: Netlify Drop</h3>
+      <p>No account needed. Just drag and drop the file.</p>
+      <div class="pub-step"><div class="ps-n">1</div><div class="ps-t">Go to <code>netlify.com/drop</code></div></div>
+      <div class="pub-step"><div class="ps-n">2</div><div class="ps-t">Drag your <code>basketball-trainer.html</code> file onto the page</div></div>
+      <div class="pub-step"><div class="ps-n">3</div><div class="ps-t">You get a live link instantly — share it with anyone. Free forever.</div></div>
+    </div>`;
+}
+
+// ===== MODALS =====
+function showModal(cat,title,desc,steps,ytQ,chainHTML,ctaTxt,ctaDone,showTimer,drillId){
+  document.getElementById('mcat').textContent=cat;
+  document.getElementById('mtitle').textContent=title;
+  document.getElementById('mdesc2').textContent=desc;
+  document.getElementById('mchain').innerHTML=chainHTML||'';
+  // YT button
+  const ytEl=document.getElementById('myt');
+  if(ytQ){
+    ytEl.style.display='flex';
+    ytEl.onclick=()=>window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(ytQ),'_blank');
+    ytEl.querySelector('.yt-text strong').textContent='Watch on YouTube';
+    ytEl.querySelector('.yt-text span').textContent=ytQ;
+  }else{ytEl.style.display='none';}
+  // Diagram
+  const diagEl=document.getElementById('mdiagram');
+  diagEl.innerHTML=getDiagram(title);
+  // Steps
+  document.getElementById('msteps').innerHTML=steps.map((s,i)=>`<div class="step"><div class="snum">${String(i+1).padStart(2,'0')}</div><div class="stxt">${s}</div></div>`).join('');
+  // Timer section
+  const timerEl=document.getElementById('mtimerWrap');
+  if(showTimer){
+    timerEl.style.display='block';
+    resetTimer(drillId);
+  }else{timerEl.style.display='none';}
+  // CTA
+  const cta=document.getElementById('mcta');
+  cta.textContent=ctaTxt;
+  cta.style.background=ctaDone?'#165a16':'var(--or)';
+  document.getElementById('modal-ov').classList.add('open');
+}
+
+function openDrill(cat,i){
+  const d=DRILLS[cat][i];
+  modalType='drill';modalDrillIdx=i;modalDrillCat=cat;modalData=d;
+  const id=cat+'-'+i;
+  const isDone=completed.includes(id);
+  showModal('// '+cat,d.name,d.desc,d.steps,d.name+' basketball drill',null,isDone?'✓ DONE':'MARK DONE',isDone,true,id);
+}
+function openPosDrill(pos,i){
+  const d=POSITIONS[pos].drills[i];
+  modalType='posdrill';modalDrillIdx=i;modalDrillCat='POS-'+pos;modalData=d;
+  const id='POS-'+pos+'-'+i;
+  const isDone=completed.includes(id);
+  showModal('// '+POSITIONS[pos].name.toUpperCase(),d.name,d.desc,d.steps,d.name+' basketball drill',null,isDone?'✓ DONE':'MARK DONE',isDone,true,id);
+}
+function openMove(sid,i){
+  const sec=MOVE_SECTIONS.find(s=>s.id===sid);
+  const m=sec.moves[i];
+  modalType='move';modalData=m;
+  showModal('// '+sec.title.toUpperCase(),m.name,m.desc,m.steps,m.yt||m.name+' basketball move',null,'GOT IT',false,false,null);
+}
+function openTech(secTitle,si,i){
+  const sec=TECH_SECTIONS[si];
+  const item=sec.items[i];
+  modalType='tech';modalData=item;
+  showModal('// '+secTitle.toUpperCase(),item.name,item.desc,item.steps,item.yt||item.name+' basketball technique',null,'GOT IT',false,false,null);
+}
+function openCombo(i){
+  const c=COMBOS[i];
+  modalType='combo';modalData=c;
+  const chain=`<div class="cchain comp-modal-chain">${c.parts.map((p,pi)=>`<span class="cpart">${p}</span>${pi<c.parts.length-1?'<span class="carr">→</span>':''}`).join('')}</div>`;
+  showModal('// COMBO MOVE',c.name,c.desc,c.steps,c.name+' basketball combo move',chain,'ADD TO PRACTICE',false,false,null);
+}
+
+function handleCta(){
+  if(modalType==='drill'||modalType==='posdrill'){
+    const id=modalDrillCat+'-'+modalDrillIdx;
+    if(!completed.includes(id)){completed.push(id);localStorage.setItem('ciq_done',JSON.stringify(completed));}
+    if(modalType==='drill'){renderDrills();updateProgress();}else{renderPosDrills();}
+    document.getElementById('mcta').textContent='✓ DONE';
+    document.getElementById('mcta').style.background='#165a16';
+    stopTimer();
+  }else{closeModalDirect();}
+}
+function closeModal(e){if(e.target===document.getElementById('modal-ov'))closeModalDirect();}
+function closeModalDirect(){document.getElementById('modal-ov').classList.remove('open');stopTimer();}
+
+// ===== TIMER =====
+let currentDrillId=null;
+function resetTimer(drillId){
+  currentDrillId=drillId;
+  timerRunning=false;timerSecs=0;timerPhase='idle';
+  clearInterval(timerInterval);
+  p1time=null;p2time=null;
+  renderTimer();
+}
+function renderTimer(){
+  const el=document.getElementById('mtimerWrap');
+  const avg=currentDrillId&&timers[currentDrillId]?Math.round(timers[currentDrillId].reduce((a,b)=>a+b,0)/timers[currentDrillId].length):null;
+  const tries=currentDrillId&&timers[currentDrillId]?timers[currentDrillId].length:0;
+
+  if(timerPhase==='idle'||timerPhase==='solo'){
+    el.innerHTML=`
+      <div class="timer-wrap">
+        <div class="timer-big" id="timerDisp">${fmtSec(timerSecs)}</div>
+        <div class="timer-avg-txt">${avg?'avg: '+fmtSec(avg)+' ('+tries+' tries)':'no times recorded yet'}</div>
+        <div class="timer-btns">
+          ${timerPhase==='idle'?`<button class="tbtn tbtn-go" onclick="startTimer()">START TIMER</button>`:`<button class="tbtn tbtn-done" onclick="stopTimer()">DONE</button><button class="tbtn tbtn-rst" onclick="resetTimer('${currentDrillId}')">RESET</button>`}
+          <button class="tbtn tbtn-rst" onclick="startComp()">VS FRIEND</button>
+        </div>
+      </div>`;
+  }else if(timerPhase==='p1'||timerPhase==='p2'){
+    const cur=timerPhase==='p1'?p1name:p2name;
+    el.innerHTML=`
+      <div class="comp-banner"><h3>🏆 HEAD-TO-HEAD</h3><p>Competing on this drill — fastest wins</p></div>
+      <div class="comp-players">
+        <div class="cp ${timerPhase==='p1'?'cur':''}">
+          <div class="cpname">${p1name}</div>
+          <div class="cptime ${p1time!==null?'set':''}">${p1time!==null?fmtSec(p1time):(timerPhase==='p1'?fmtSec(timerSecs):'--')}</div>
+          <div class="cpbest">${getCompBest('P1-'+currentDrillId)}</div>
+        </div>
+        <div class="cp ${timerPhase==='p2'?'cur':''}">
+          <div class="cpname">${p2name}</div>
+          <div class="cptime ${p2time!==null?'set':''}">${p2time!==null?fmtSec(p2time):(timerPhase==='p2'?fmtSec(timerSecs):'--')}</div>
+          <div class="cpbest">${getCompBest('P2-'+currentDrillId)}</div>
+        </div>
+      </div>
+      <div class="timer-btns" style="padding-bottom:10px;">
+        <button class="tbtn tbtn-done" onclick="stopCompTurn()">${cur} — DONE</button>
+        <button class="tbtn tbtn-rst" onclick="resetTimer('${currentDrillId}')">RESTART</button>
+      </div>
+      <div class="comp-info">// ${cur}'s turn — tap DONE when finished</div>`;
+  }else if(timerPhase==='done'){
+    const p1w=p1time!==null&&p2time!==null&&p1time<p2time;
+    const p2w=p2time!==null&&p1time!==null&&p2time<p1time;
+    const tie=p1time===p2time;
+    el.innerHTML=`
+      <div class="comp-banner"><h3>🏆 RESULTS</h3></div>
+      <div class="comp-players">
+        <div class="cp ${p1w?'win':''}">
+          <div class="cpname">${p1name} ${p1w?'👑':''}</div>
+          <div class="cptime set">${p1time!==null?fmtSec(p1time):'DNF'}</div>
+          <div class="cpbest">${getCompBest('P1-'+currentDrillId)}</div>
+        </div>
+        <div class="cp ${p2w?'win':''}">
+          <div class="cpname">${p2name} ${p2w?'👑':''}</div>
+          <div class="cptime set">${p2time!==null?fmtSec(p2time):'DNF'}</div>
+          <div class="cpbest">${getCompBest('P2-'+currentDrillId)}</div>
+        </div>
+      </div>
+      <div class="comp-info">${tie?'// TIE GAME — REMATCH?':p1w?'// '+p1name+' WINS':'// '+p2name+' WINS'}</div>
+      <div class="timer-btns" style="padding-bottom:10px;">
+        <button class="tbtn tbtn-go" onclick="startComp()">REMATCH</button>
+        <button class="tbtn tbtn-rst" onclick="resetTimer('${currentDrillId}')">SOLO MODE</button>
+      </div>`;
+  }
+}
+function getCompBest(key){const d=timers[key];if(!d||!d.length)return 'no record';return 'best: '+fmtSec(Math.min(...d));}
+function startTimer(){
+  timerPhase='solo';timerSecs=0;timerRunning=true;
+  clearInterval(timerInterval);
+  timerInterval=setInterval(()=>{timerSecs++;document.getElementById('timerDisp').textContent=fmtSec(timerSecs);},1000);
+  renderTimer();
+}
+function stopTimer(){
+  clearInterval(timerInterval);timerRunning=false;
+  if(timerPhase==='solo'&&timerSecs>0&&currentDrillId){
+    if(!timers[currentDrillId])timers[currentDrillId]=[];
+    timers[currentDrillId].push(timerSecs);
+    localStorage.setItem('ciq_timers',JSON.stringify(timers));
+  }
+  timerPhase='idle';timerSecs=0;
+}
+function startComp(){
+  const n1=prompt('Player 1 name:',p1name)||p1name;
+  const n2=prompt('Player 2 name:',p2name)||p2name;
+  p1name=n1;p2name=n2;p1time=null;p2time=null;
+  timerPhase='p1';timerSecs=0;timerRunning=true;
+  clearInterval(timerInterval);
+  timerInterval=setInterval(()=>{timerSecs++;renderTimer();},1000);
+}
+function stopCompTurn(){
+  clearInterval(timerInterval);
+  if(timerPhase==='p1'){
+    p1time=timerSecs;
+    const k='P1-'+currentDrillId;if(!timers[k])timers[k]=[];timers[k].push(p1time);localStorage.setItem('ciq_timers',JSON.stringify(timers));
+    timerPhase='p2';timerSecs=0;timerRunning=true;
+    timerInterval=setInterval(()=>{timerSecs++;renderTimer();},1000);
+  }else if(timerPhase==='p2'){
+    p2time=timerSecs;
+    const k='P2-'+currentDrillId;if(!timers[k])timers[k]=[];timers[k].push(p2time);localStorage.setItem('ciq_timers',JSON.stringify(timers));
+    timerPhase='done';renderTimer();
+  }
+}
+
+// ===== DIAGRAMS =====
+function getDiagram(name){
+  const n=name.toLowerCase();
+  if(n.includes('crossover'))return '<svg viewBox="0 0 240 70"><circle cx="30" cy="35" r="8" fill="#FF5A1F"/><text x="30" y="55" text-anchor="middle" fill="#FF5A1F" font-size="9">YOU</text><circle cx="110" cy="35" r="8" fill="#444"/><text x="110" y="55" text-anchor="middle" fill="#666" font-size="9">DEF</text><path d="M38 35 Q72 15 102 35" stroke="#FF5A1F" fill="none" stroke-width="2" stroke-dasharray="4,2"/><path d="M118 35 L210 30" stroke="#4ade80" fill="none" stroke-width="2"/><text x="215" y="33" fill="#4ade80" font-size="9">→</text><text x="72" y="12" fill="#FF5A1F" font-size="9" text-anchor="middle">CROSS LOW</text></svg>';
+  if(n.includes('euro'))return '<svg viewBox="0 0 240 80"><circle cx="20" cy="65" r="7" fill="#FF5A1F"/><path d="M27 65 L90 30" stroke="#FF5A1F" fill="none" stroke-width="2"/><path d="M90 30 L165 58" stroke="#4ade80" fill="none" stroke-width="2"/><circle cx="110" cy="42" r="7" fill="#444"/><text x="110" y="58" text-anchor="middle" fill="#666" font-size="8">DEF</text><text x="20" y="78" fill="#FF5A1F" font-size="8" text-anchor="middle">START</text><text x="90" y="26" fill="#FF5A1F" font-size="8" text-anchor="middle">STEP 1</text><text x="165" y="72" fill="#4ade80" font-size="8" text-anchor="middle">FINISH</text></svg>';
+  if(n.includes('floater')||n.includes('teardrop'))return '<svg viewBox="0 0 240 85"><circle cx="30" cy="72" r="7" fill="#FF5A1F"/><path d="M37 72 Q85 15 165 35" stroke="#FF5A1F" fill="none" stroke-width="2" stroke-dasharray="3,2"/><circle cx="115" cy="55" r="7" fill="#444"/><text x="115" y="68" text-anchor="middle" fill="#666" font-size="8">BLOCK</text><circle cx="165" cy="35" r="5" fill="#4ade80"/><text x="165" y="22" fill="#4ade80" font-size="8" text-anchor="middle">BASKET</text><text x="85" y="12" fill="#FF5A1F" font-size="8">HIGH ARC</text></svg>';
+  if(n.includes('drop step'))return '<svg viewBox="0 0 240 80"><circle cx="120" cy="18" r="7" fill="#FF5A1F"/><text x="120" y="11" fill="#aaa" font-size="7" text-anchor="middle">BLOCK</text><circle cx="140" cy="32" r="7" fill="#444"/><text x="140" y="46" text-anchor="middle" fill="#666" font-size="7">DEF</text><path d="M120 25 L75 62" stroke="#FF5A1F" fill="none" stroke-width="2"/><circle cx="75" cy="62" r="7" fill="#4ade80"/><text x="75" y="76" fill="#4ade80" font-size="8" text-anchor="middle">FINISH</text><text x="90" y="40" fill="#FF5A1F" font-size="8">DROP</text></svg>';
+  if(n.includes('pick')||n.includes('screen'))return '<svg viewBox="0 0 240 80"><circle cx="60" cy="40" r="7" fill="#FF5A1F"/><rect x="100" y="28" width="14" height="24" rx="3" fill="#888"/><text x="107" y="62" text-anchor="middle" fill="#888" font-size="7">SCREEN</text><circle cx="100" cy="40" r="7" fill="#444"/><path d="M67 40 Q85 25 150 25" stroke="#FF5A1F" fill="none" stroke-width="2"/><circle cx="155" cy="25" r="7" fill="#4ade80"/><text x="155" y="15" fill="#4ade80" font-size="8" text-anchor="middle">OPEN</text></svg>';
+  return '<svg viewBox="0 0 240 70"><circle cx="40" cy="35" r="8" fill="#FF5A1F"/><text x="40" y="55" text-anchor="middle" fill="#FF5A1F" font-size="9">YOU</text><circle cx="120" cy="35" r="8" fill="#444"/><text x="120" y="55" text-anchor="middle" fill="#666" font-size="9">DEF</text><path d="M48 35 L200 35" stroke="#FF5A1F" fill="none" stroke-width="2" stroke-dasharray="4,2"/><text x="210" y="38" fill="#4ade80" font-size="11">⬤</text></svg>';
+}
+
+initTraining();
+
+</script>
+</body>
+</html>
